@@ -207,16 +207,33 @@ def launch_setup(context, *args, **kwargs) -> List:
                 '--controller-manager', '/controller_manager',
             ],
         ),
-        Node(
-            package='controller_manager',
-            executable='spawner',
-            name='tactile_glove_state_broadcaster_spawner',
-            output='screen',
-            arguments=[
-                'tactile_glove_state_broadcaster',
-                '--controller-manager', '/controller_manager',
-            ],
-        ),
+    ]
+
+    fake_tactile = use_mock_hardware.lower() == 'true'
+    if fake_tactile:
+        nodes.append(
+            Node(
+                package='inspire_rh56e2_hand_ssc_glove_bringup',
+                executable='fake_tactile_glove_broadcaster.py',
+                name='fake_tactile_glove_broadcaster',
+                output='screen',
+            )
+        )
+    else:
+        nodes.append(
+            Node(
+                package='controller_manager',
+                executable='spawner',
+                name='tactile_glove_state_broadcaster_spawner',
+                output='screen',
+                arguments=[
+                    'tactile_glove_state_broadcaster',
+                    '--controller-manager', '/controller_manager',
+                ],
+            )
+        )
+
+    nodes.extend([
         # Gripper command / action adapter mapping control_msgs gripper
         # interfaces onto the hand joint position controller.
         Node(
@@ -238,7 +255,7 @@ def launch_setup(context, *args, **kwargs) -> List:
         IncludeLaunchDescription(
             FrontendLaunchDescriptionSource(foxglove_bridge_launch)
         ),
-    ]
+    ])
 
     return nodes
 
@@ -248,7 +265,12 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument(
             'use_mock_hardware',
             default_value='true',
-            description='Use mock_components/GenericSystem for both hand and glove.',
+            description='Use mock_components/GenericSystem for both hand and glove. '
+                        'When true the real tactile_glove_state_broadcaster is also '
+                        'replaced by a fake Python node that mirrors its topic shape '
+                        'and lets contact bits be driven from /fake_tactile_glove_contact '
+                        '(std_msgs/Float64MultiArray), since mock components only emit '
+                        'zero values.',
         ),
         DeclareLaunchArgument(
             'hand_side',

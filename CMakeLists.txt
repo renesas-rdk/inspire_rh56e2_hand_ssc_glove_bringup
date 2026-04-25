@@ -18,4 +18,10 @@ install(
   DESTINATION share/${PROJECT_NAME}/config
 )
 
+install(
+  PROGRAMS
+    scripts/fake_tactile_glove_broadcaster.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()

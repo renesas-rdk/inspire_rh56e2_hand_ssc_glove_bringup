@@ -38,6 +38,11 @@
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>foxglove_bridge</exec_depend>
 
+  <!-- Fake tactile glove broadcaster (mock mode) -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+
   <export>
     <build_type>ament_cmake</build_type>
   </export>

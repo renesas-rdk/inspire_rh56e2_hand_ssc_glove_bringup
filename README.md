@@ -11,6 +11,8 @@ ROS 2 package providing a combined bringup for the **Inspire RH56E2 dexterous ha
 - `hand_gripper_action_adapter` exposing a `control_msgs` gripper action / topic
 - `foxglove_bridge` (single instance, port 8765) for visualization
 - Mock-hardware mode for both devices, no physical devices required
+- Fake tactile glove broadcaster (auto-enabled in mock mode) for driving the
+  per-pad contact visualization in Foxglove without real sensor hardware
 
 ## Related Packages
 - `inspire_rh56e2_hand_description`, `inspire_rh56e2_hand_ros2_control` — hand description & hardware interface
@@ -20,7 +22,9 @@ ROS 2 package providing a combined bringup for the **Inspire RH56E2 dexterous ha
 ## Package Layout
 - `urdf/` — combined URDF xacro files (left + right)
 - `config/controller/` — `controller_manager*.yaml` and per-controller YAMLs
+- `config/foxglove/` — Foxglove Studio layout(s) with the tactile-pad visibility user script
 - `launch/` — combined bringup launch file
+- `scripts/` — `fake_tactile_glove_broadcaster.py` (used in mock mode)
 
 ## Prerequisites
 - ROS 2 (Jazzy or newer) with `ros2_control` and `ros2_controllers`
@@ -56,7 +60,7 @@ Then connect Foxglove Studio to `ws://<host>:8765`.
 
 | Argument | Default | Description |
 |---|---|---|
-| `use_mock_hardware` | `true` | Use `mock_components/GenericSystem` for both hand and glove |
+| `use_mock_hardware` | `true` | Use `mock_components/GenericSystem` for both hand and glove. Also auto-enables the fake tactile glove broadcaster (see [Mock-mode tactile contact](#mock-mode-tactile-contact)). |
 | `hand_side` | `left` | `left` or `right` |
 | `hand_speed` | `1000` | Hand motor speed (0–1000) |
 | `hand_baudrate` | `115200` | Hand serial baud rate |
@@ -102,6 +106,45 @@ Inspect glove sensor stream:
 ```bash
 ros2 topic echo /tactile_glove_state_broadcaster/values
 ```
+
+## Mock-mode tactile contact
+
+In mock mode the ros2_control `mock_components/GenericSystem` only emits zeros
+on the glove sensor interfaces, so the per-pad contact bits never assert and
+the Foxglove visualization stays dark. To allow visualization and integration
+tests without a real glove, the launch file replaces the real
+`tactile_glove_state_broadcaster` with `scripts/fake_tactile_glove_broadcaster.py`
+whenever `use_mock_hardware:=true`.
+
+The fake node mirrors the real broadcaster topic shape 1:1:
+
+- `/tactile_glove_state_broadcaster/names` — `control_msgs/Keys`, transient-local
+- `/tactile_glove_state_broadcaster/values` — `control_msgs/Float64Values`, ~50 Hz
+
+Drive contact bits via:
+
+- Topic: `/fake_tactile_glove_contact`
+- Type: `std_msgs/Float64MultiArray`
+- `data` order: `[thumb, index, middle, ring, pinky, palm]` (any value > 0.5 → contact)
+
+Example — assert thumb and middle contact:
+```bash
+ros2 topic pub -1 /fake_tactile_glove_contact std_msgs/msg/Float64MultiArray \
+  "{data: [1, 0, 1, 0, 0, 0]}"
+```
+
+The `amplitude`, `i`, and `q` interfaces remain zero — only `contact` is
+controllable from the command topic.
+
+### Foxglove tactile-pad visibility overlay
+
+`config/foxglove/hand_w_tactile_glove.json` ships a Foxglove user script
+(`toggle_tictile_area`) that subscribes to the broadcaster `names`/`values`
+topics and emits a `foxglove.SceneUpdate` on `/foxglove/tactile_pad_visibility`.
+When any pad's `glove_pad_<part>/contact` interface goes above `0.5`, a thin
+cube is drawn on the corresponding sensor link (`palm_force_sensor`,
+`thumb_force_sensor_3`, `index_force_sensor_2`, …). Subscribe the 3D panel to
+`/foxglove/tactile_pad_visibility` to see the overlay.
 
 ## Notes
 - The glove URDF is attached to the hand's `base` link with prefix `glove_`, so all glove links/joints are namespaced (`glove_glove_base`, `glove_pad_*`, etc.) while hand links keep their original names.
