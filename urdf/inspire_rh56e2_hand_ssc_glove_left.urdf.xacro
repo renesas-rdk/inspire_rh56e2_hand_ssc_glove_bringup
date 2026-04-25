@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="inspire_rh56e2_hand_ssc_glove_left">
+
+  <!-- Description macros -->
+  <xacro:include filename="$(find inspire_rh56e2_hand_description)/urdf/inspire_hand_e2_left_macro.xacro"/>
+  <xacro:include filename="$(find ssc_tactile_glove_description)/urdf/ssc_tactile_glove_macro.xacro"/>
+
+  <!-- ros2_control macros -->
+  <xacro:include filename="$(find inspire_rh56e2_hand_ros2_control)/urdf/inspire_rh56e2_hand_macro.ros2_control.xacro"/>
+  <xacro:include filename="$(find ssc_tactile_glove_ros2_control)/urdf/ssc_tactile_glove_macro.ros2_control.xacro"/>
+
+  <!-- Hand arguments -->
+  <xacro:arg name="hand_serial_port" default="/dev/ttyUSB0"/>
+  <xacro:arg name="hand_baudrate" default="115200"/>
+  <xacro:arg name="hand_speed" default="1000"/>
+  <xacro:arg name="hand_prefix" default=""/>
+
+  <!-- Glove arguments -->
+  <xacro:arg name="glove_serial_port" default="/dev/ttyUSB1"/>
+  <xacro:arg name="glove_init_sequence_file" default=""/>
+  <xacro:arg name="glove_amp_upper_limit" default="10000"/>
+  <xacro:arg name="glove_pad_pinky_amp_ref" default="0"/>
+  <xacro:arg name="glove_pad_ring_amp_ref" default="0"/>
+  <xacro:arg name="glove_pad_middle_amp_ref" default="0"/>
+  <xacro:arg name="glove_pad_index_amp_ref" default="0"/>
+  <xacro:arg name="glove_pad_thumb_amp_ref" default="0"/>
+  <xacro:arg name="glove_pad_palm_amp_ref" default="0"/>
+  <xacro:arg name="glove_pad_aux_amp_ref" default="0"/>
+  <xacro:arg name="glove_prefix" default="glove_"/>
+
+  <!-- Shared mock-hardware flag (applies to both hand and glove) -->
+  <xacro:arg name="use_mock_hardware" default="false"/>
+
+  <!-- World root link -->
+  <link name="world"/>
+
+  <!-- Inspire RH56E2 left hand attached to world -->
+  <xacro:inspire_hand_e2_left parent="world" prefix="$(arg hand_prefix)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:inspire_hand_e2_left>
+
+  <!-- SSC tactile glove attached to the hand's base attachment frame -->
+  <xacro:ssc_tactile_glove parent="$(arg hand_prefix)base" prefix="$(arg glove_prefix)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:ssc_tactile_glove>
+
+  <!-- Hand ros2_control block -->
+  <xacro:inspire_rh56e2_hand_ros2_control
+    name="inspire_rh56e2_hand"
+    serial_port="$(arg hand_serial_port)"
+    baudrate="$(arg hand_baudrate)"
+    hand_speed="$(arg hand_speed)"
+    use_mock_hardware="$(arg use_mock_hardware)"
+    prefix="$(arg hand_prefix)"
+  />
+
+  <!-- Glove ros2_control block -->
+  <xacro:ssc_tactile_glove_ros2_control
+    name="ssc_tactile_glove"
+    serial_port="$(arg glove_serial_port)"
+    init_sequence_file="$(arg glove_init_sequence_file)"
+    amp_upper_limit="$(arg glove_amp_upper_limit)"
+    pad_pinky_amp_ref="$(arg glove_pad_pinky_amp_ref)"
+    pad_ring_amp_ref="$(arg glove_pad_ring_amp_ref)"
+    pad_middle_amp_ref="$(arg glove_pad_middle_amp_ref)"
+    pad_index_amp_ref="$(arg glove_pad_index_amp_ref)"
+    pad_thumb_amp_ref="$(arg glove_pad_thumb_amp_ref)"
+    pad_palm_amp_ref="$(arg glove_pad_palm_amp_ref)"
+    pad_aux_amp_ref="$(arg glove_pad_aux_amp_ref)"
+    use_mock_hardware="$(arg use_mock_hardware)"
+    prefix="$(arg glove_prefix)"
+  />
+
+</robot>

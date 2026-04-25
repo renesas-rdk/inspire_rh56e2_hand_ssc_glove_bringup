@@ -1,0 +1,15 @@
+# Force Threshold Controller configuration for Inspire RH56E2 Hand
+# (assembly bringup). Uses ForwardCommandController on the per-joint
+# `force_threshold` command interfaces (grams).
+
+inspire_rh56e2_hand_force_threshold_controller:
+  ros__parameters:
+    joints:
+      - thumb_proximal_yaw_joint
+      - thumb_proximal_pitch_joint
+      - index_proximal_joint
+      - middle_proximal_joint
+      - ring_proximal_joint
+      - pinky_proximal_joint
+
+    interface_name: force_threshold

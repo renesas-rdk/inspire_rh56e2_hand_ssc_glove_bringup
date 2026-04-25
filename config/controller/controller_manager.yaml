@@ -1,0 +1,64 @@
+# Combined controller manager configuration for the Inspire RH56E2 hand
+# and the Renesas SSC 7-pad tactile glove.
+#
+# Both hardware components run inside a single ros2_control_node. The hand
+# joints are exported via joint_state_broadcaster; the 28 glove pad state
+# interfaces are exported via tactile_glove_state_broadcaster.
+
+controller_manager:
+  ros__parameters:
+    update_rate: 50  # Hz
+
+    enforce_command_limits: false
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    inspire_rh56e2_hand_joint_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    inspire_rh56e2_hand_force_threshold_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    tactile_glove_state_broadcaster:
+      type: state_interfaces_broadcaster/StateInterfacesBroadcaster
+
+joint_state_broadcaster:
+  ros__parameters:
+    use_urdf_to_filter: false
+    joints:
+      - thumb_proximal_yaw_joint
+      - thumb_proximal_pitch_joint
+      - index_proximal_joint
+      - middle_proximal_joint
+      - ring_proximal_joint
+      - pinky_proximal_joint
+    interfaces: [position, velocity, force]
+
+tactile_glove_state_broadcaster:
+  ros__parameters:
+    interfaces:
+      - glove_pad_thumb/contact
+      - glove_pad_thumb/amplitude
+      - glove_pad_thumb/i
+      - glove_pad_thumb/q
+      - glove_pad_index/contact
+      - glove_pad_index/amplitude
+      - glove_pad_index/i
+      - glove_pad_index/q
+      - glove_pad_middle/contact
+      - glove_pad_middle/amplitude
+      - glove_pad_middle/i
+      - glove_pad_middle/q
+      - glove_pad_ring/contact
+      - glove_pad_ring/amplitude
+      - glove_pad_ring/i
+      - glove_pad_ring/q
+      - glove_pad_pinky/contact
+      - glove_pad_pinky/amplitude
+      - glove_pad_pinky/i
+      - glove_pad_pinky/q
+      - glove_pad_palm/contact
+      - glove_pad_palm/amplitude
+      - glove_pad_palm/i
+      - glove_pad_palm/q

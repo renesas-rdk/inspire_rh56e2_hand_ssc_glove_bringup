@@ -1,0 +1,299 @@
+# *********************************************************************************************************************
+# Copyright [2026] Renesas Electronics Corporation and/or its licensors. All Rights Reserved.
+#
+# The contents of this file (the "contents") are proprietary and confidential to Renesas Electronics Corporation
+# and/or its licensors ("Renesas") and subject to statutory and contractual protections.
+# *********************************************************************************************************************
+
+"""
+Combined bringup for the Inspire RH56E2 dexterous hand and the Renesas SSC
+7-pad tactile glove.
+
+Spawns:
+  - one ros2_control_node managing both hardware components from a single URDF
+  - one robot_state_publisher
+  - joint_state_publisher with the hand's hardware joint states as source so
+    that mimic joints are computed for visualization
+  - controller spawners:
+      * joint_state_broadcaster
+      * inspire_rh56e2_hand_joint_position_controller
+      * inspire_rh56e2_hand_force_threshold_controller
+      * tactile_glove_state_broadcaster
+  - hand_gripper_action_adapter (control_msgs gripper command/action interface)
+  - foxglove_bridge (single instance on port 8765)
+
+Usage:
+  # Mock hardware
+  ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
+       inspire_rh56e2_hand_ssc_glove.launch.py use_mock_hardware:=true
+
+  # Real hardware
+  ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
+       inspire_rh56e2_hand_ssc_glove.launch.py
+       use_mock_hardware:=false
+       hand_serial_port:=/dev/ttyUSB0
+       glove_serial_port:=/dev/ttyUSB1
+"""
+
+import os
+from typing import List
+
+import xacro
+import yaml
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import (
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+    OpaqueFunction,
+)
+from launch.launch_description_sources import FrontendLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+PAD_NAMES = ['pinky', 'ring', 'middle', 'index', 'thumb', 'palm', 'aux']
+
+
+def _load_amp_refs(path: str) -> dict:
+    if not path or not os.path.isfile(path):
+        return {}
+    with open(path, 'r') as f:
+        data = yaml.safe_load(f) or {}
+    return data if isinstance(data, dict) else {}
+
+
+def launch_setup(context, *args, **kwargs) -> List:
+    use_mock_hardware = LaunchConfiguration('use_mock_hardware').perform(context)
+    hand_side = LaunchConfiguration('hand_side').perform(context)
+    hand_speed = LaunchConfiguration('hand_speed').perform(context)
+    hand_baudrate = LaunchConfiguration('hand_baudrate').perform(context)
+    hand_serial_port = LaunchConfiguration('hand_serial_port').perform(context)
+    glove_serial_port = LaunchConfiguration('glove_serial_port').perform(context)
+    amp_refs_file = LaunchConfiguration('amp_refs_file').perform(context)
+    init_sequence_file = LaunchConfiguration('init_sequence_file').perform(context)
+    gripper_mapping = LaunchConfiguration('gripper_mapping').perform(context)
+
+    pkg_share = get_package_share_directory('inspire_rh56e2_hand_ssc_glove_bringup')
+    glove_ros2_control_share = get_package_share_directory('ssc_tactile_glove_ros2_control')
+
+    # Resolve glove default amp-refs and init-sequence paths so the launch is
+    # self-contained when no overrides are passed.
+    if not amp_refs_file:
+        amp_refs_file = os.path.join(pkg_share, 'config', 'amp_refs.default.yaml')
+    if not init_sequence_file:
+        init_sequence_file = os.path.join(
+            glove_ros2_control_share, 'config', 'ric_box_settings.log'
+        )
+    amp_refs = _load_amp_refs(amp_refs_file)
+
+    # Pick the URDF for the requested hand side.
+    if hand_side == 'left':
+        robot_description_xacro = os.path.join(
+            pkg_share, 'urdf', 'inspire_rh56e2_hand_ssc_glove_left.urdf.xacro'
+        )
+    else:
+        robot_description_xacro = os.path.join(
+            pkg_share, 'urdf', 'inspire_rh56e2_hand_ssc_glove_right.urdf.xacro'
+        )
+
+    xacro_mappings = {
+        'use_mock_hardware': use_mock_hardware,
+        'hand_serial_port': hand_serial_port,
+        'hand_baudrate': hand_baudrate,
+        'hand_speed': hand_speed,
+        'glove_serial_port': glove_serial_port,
+        'glove_init_sequence_file': init_sequence_file,
+        'glove_amp_upper_limit': str(amp_refs.get('amp_upper_limit', 10000.0)),
+    }
+    for pad in PAD_NAMES:
+        xacro_mappings[f'glove_pad_{pad}_amp_ref'] = str(
+            amp_refs.get(f'pad_{pad}_amp_ref', 0.0)
+        )
+
+    robot_description_raw = xacro.process_file(
+        robot_description_xacro, mappings=xacro_mappings
+    ).toxml()
+    robot_description = {'robot_description': robot_description_raw}
+
+    if use_mock_hardware.lower() == 'true':
+        controller_manager_yaml = os.path.join(
+            pkg_share, 'config', 'controller', 'controller_manager_mock.yaml'
+        )
+    else:
+        controller_manager_yaml = os.path.join(
+            pkg_share, 'config', 'controller', 'controller_manager.yaml'
+        )
+
+    position_controller_yaml = os.path.join(
+        pkg_share, 'config', 'controller',
+        'inspire_rh56e2_hand_joint_position_controller.yaml'
+    )
+    force_threshold_controller_yaml = os.path.join(
+        pkg_share, 'config', 'controller',
+        'inspire_rh56e2_hand_force_threshold_controller.yaml'
+    )
+
+    foxglove_bridge_launch = os.path.join(
+        get_package_share_directory('foxglove_bridge'),
+        'launch',
+        'foxglove_bridge_launch.xml',
+    )
+
+    nodes = [
+        Node(
+            package='controller_manager',
+            executable='ros2_control_node',
+            name='controller_manager',
+            output='screen',
+            parameters=[
+                robot_description,
+                controller_manager_yaml,
+                position_controller_yaml,
+                force_threshold_controller_yaml,
+            ],
+            # Mirror the standalone hand bringup so /joint_states is owned by the
+            # joint_state_publisher (which adds mimic joints) instead of the
+            # hardware-only feed.
+            remappings=[
+                ('/controller_manager/robot_description', '/robot_description'),
+                ('/joint_states', '/joint_states_hw'),
+            ],
+            arguments=['--ros-args', '--log-level', 'rclcpp:=error'],
+        ),
+        Node(
+            package='robot_state_publisher',
+            executable='robot_state_publisher',
+            name='robot_state_publisher',
+            output='screen',
+            parameters=[robot_description],
+        ),
+        Node(
+            package='joint_state_publisher',
+            executable='joint_state_publisher',
+            name='joint_state_publisher',
+            output='screen',
+            parameters=[{
+                'source_list': ['/joint_states_hw'],
+            }],
+        ),
+        Node(
+            package='controller_manager',
+            executable='spawner',
+            name='joint_state_broadcaster_spawner',
+            output='screen',
+            arguments=[
+                'joint_state_broadcaster',
+                '--controller-manager', '/controller_manager',
+            ],
+        ),
+        Node(
+            package='controller_manager',
+            executable='spawner',
+            name='inspire_rh56e2_hand_joint_position_controller_spawner',
+            output='screen',
+            arguments=[
+                'inspire_rh56e2_hand_joint_position_controller',
+                '--controller-manager', '/controller_manager',
+            ],
+        ),
+        Node(
+            package='controller_manager',
+            executable='spawner',
+            name='inspire_rh56e2_hand_force_threshold_controller_spawner',
+            output='screen',
+            arguments=[
+                'inspire_rh56e2_hand_force_threshold_controller',
+                '--controller-manager', '/controller_manager',
+            ],
+        ),
+        Node(
+            package='controller_manager',
+            executable='spawner',
+            name='tactile_glove_state_broadcaster_spawner',
+            output='screen',
+            arguments=[
+                'tactile_glove_state_broadcaster',
+                '--controller-manager', '/controller_manager',
+            ],
+        ),
+        # Gripper command / action adapter mapping control_msgs gripper
+        # interfaces onto the hand joint position controller.
+        Node(
+            package='dexhand_utils',
+            executable='hand_gripper_action_adapter',
+            name='hand_gripper_action_adapter',
+            output='screen',
+            parameters=[
+                {
+                    'action_server_name': 'gripper_cmd',
+                    'gripper_command_topic': 'gripper_command',
+                    'position_controller_topic':
+                        '/inspire_rh56e2_hand_joint_position_controller/commands',
+                    'mapping_config_file': gripper_mapping,
+                    'execution_duration': 2.0,
+                }
+            ],
+        ),
+        IncludeLaunchDescription(
+            FrontendLaunchDescriptionSource(foxglove_bridge_launch)
+        ),
+    ]
+
+    return nodes
+
+
+def generate_launch_description() -> LaunchDescription:
+    return LaunchDescription([
+        DeclareLaunchArgument(
+            'use_mock_hardware',
+            default_value='true',
+            description='Use mock_components/GenericSystem for both hand and glove.',
+        ),
+        DeclareLaunchArgument(
+            'hand_side',
+            default_value='left',
+            description='Hand side: "left" or "right".',
+        ),
+        DeclareLaunchArgument(
+            'hand_speed',
+            default_value='1000',
+            description='Hand motor speed (0-1000).',
+        ),
+        DeclareLaunchArgument(
+            'hand_baudrate',
+            default_value='115200',
+            description='Baud rate for the Inspire RH56E2 hand serial link.',
+        ),
+        DeclareLaunchArgument(
+            'hand_serial_port',
+            default_value='/dev/ttyUSB0',
+            description='Serial port for the Inspire RH56E2 hand.',
+        ),
+        DeclareLaunchArgument(
+            'glove_serial_port',
+            default_value='/dev/ttyUSB1',
+            description='Serial port for the SSC tactile glove board.',
+        ),
+        DeclareLaunchArgument(
+            'amp_refs_file',
+            default_value='',
+            description='YAML file with amp_upper_limit and pad_<name>_amp_ref entries '
+                        'for the SSC glove (defaults to the shipped amp_refs.default.yaml).',
+        ),
+        DeclareLaunchArgument(
+            'init_sequence_file',
+            default_value='',
+            description='Path to the RICBox init log for the SSC glove '
+                        '(defaults to the shipped ric_box_settings.log).',
+        ),
+        DeclareLaunchArgument(
+            'gripper_mapping',
+            default_value='rh56e2_gripper_joint_mapping_3finger.yaml',
+            description='Gripper-to-joint mapping YAML (resolved from dexhand_utils/config). '
+                        'Options: rh56e2_gripper_joint_mapping_2finger.yaml, '
+                        'rh56e2_gripper_joint_mapping_3finger.yaml, '
+                        'rh56e2_gripper_joint_mapping_5finger.yaml.',
+        ),
+        OpaqueFunction(function=launch_setup),
+    ])

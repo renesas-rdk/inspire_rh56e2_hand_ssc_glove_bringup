@@ -1,0 +1,236 @@
+{
+  "configById": {
+    "Publish!3ve7a3k": {
+      "buttonText": "Publish Joint Positions",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"layout\": {\n    \"dim\": [\n      {\n        \"label\": \"\",\n        \"size\": 0,\n        \"stride\": 0\n      }\n    ],\n    \"data_offset\": 0\n  },\n  \"data\": [\n    1.6, 0.6, 0.0, 0.0, 1.4, 1.4\n  ]\n}",
+      "topicName": "/inspire_rh56e2_hand_joint_position_controller/commands",
+      "datatype": "std_msgs/msg/Float64MultiArray"
+    },
+    "Publish!t92695": {
+      "buttonText": "Publish Force Thresholds",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"layout\": {\n    \"dim\": [\n      {\n        \"label\": \"\",\n        \"size\": 0,\n        \"stride\": 0\n      }\n    ],\n    \"data_offset\": 0\n  },\n  \"data\": [\n    300, 300, 300, 300, 300, 300\n  ]\n}",
+      "topicName": "/inspire_rh56e2_hand_force_threshold_controller/commands",
+      "datatype": "std_msgs/msg/Float64MultiArray"
+    },
+    "Publish!49z8ibr": {
+      "buttonText": "Publish Gripper Command",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"position\": 0.02,\n  \"max_effort\": 0\n}",
+      "topicName": "/gripper_command",
+      "datatype": "control_msgs/msg/GripperCommand"
+    },
+    "RawMessages!1kb6uj9": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/dynamic_joint_states.joint_names",
+      "fontSize": 12,
+      "defaultExpanded": false
+    },
+    "RawMessages!25aiikm": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/dynamic_joint_states.interface_values[:].values[1:1]",
+      "fontSize": 12,
+      "defaultExpanded": false
+    },
+    "RawMessages!4267txw": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/dynamic_joint_states.interface_values[:].values[2:2]",
+      "fontSize": 12,
+      "defaultExpanded": false
+    },
+    "RawMessages!1jmg9tr": {
+      "defaultExpanded": false,
+      "topicPath": "/tactile_glove_state_broadcaster/names"
+    },
+    "RawMessages!osaipz": {
+      "defaultExpanded": false,
+      "topicPath": "/tactile_glove_state_broadcaster/values.values[:]"
+    },
+    "Tab!2c6zykf": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Command",
+          "layout": {
+            "first": {
+              "first": "Publish!3ve7a3k",
+              "second": "Publish!t92695",
+              "direction": "row"
+            },
+            "second": "Publish!49z8ibr",
+            "direction": "column",
+            "splitPercentage": 68.30798608743095
+          }
+        },
+        {
+          "title": "Force Sensor",
+          "layout": {
+            "first": "RawMessages!1kb6uj9",
+            "second": {
+              "first": "RawMessages!25aiikm",
+              "second": "RawMessages!4267txw",
+              "direction": "column",
+              "splitPercentage": 46.83275611663502
+            },
+            "direction": "column",
+            "splitPercentage": 38.9551933437905
+          }
+        },
+        {
+          "title": "Tactile Sensor",
+          "layout": {
+            "first": "RawMessages!1jmg9tr",
+            "second": "RawMessages!osaipz",
+            "direction": "row",
+            "splitPercentage": 47.595507896671485
+          }
+        }
+      ]
+    },
+    "3D!5hprbx": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 0.831559871714393,
+        "phi": 55.775828959016174,
+        "thetaOffset": -101.34551347625914,
+        "targetOffset": [
+          -0.13665097013745592,
+          -0.05366655480292634,
+          -7.489135889400854e-19
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.1,
+        "far": 5000
+      },
+      "followMode": "follow-none",
+      "scene": {
+        "meshUpAxis": "z_up",
+        "transforms": {
+          "editable": false,
+          "showLabel": false,
+          "labelSize": 0.06,
+          "lineWidth": 1,
+          "visible": false,
+          "axisSize": 0.05
+        },
+        "backgroundColor": "#272727"
+      },
+      "transforms": {
+        "frame:thumb_distal": {
+          "visible": true
+        },
+        "frame:thumb_force_sensor_3": {
+          "visible": true
+        },
+        "frame:thumb_force_sensor_4": {
+          "visible": true
+        }
+      },
+      "topics": {
+        "/robot_description": {
+          "visible": true
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "f512ec82-367b-4004-a84d-17320938a01b",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "7975a5bb-b268-4159-8b37-450138690126": {
+          "displayMode": "auto",
+          "fallbackColor": "#ffffff",
+          "showAxis": false,
+          "showOutlines": true,
+          "visible": true,
+          "frameLocked": true,
+          "instanceId": "7975a5bb-b268-4159-8b37-450138690126",
+          "label": "URDF",
+          "layerId": "foxglove.Urdf",
+          "sourceType": "topic",
+          "url": "",
+          "filePath": "",
+          "parameter": "",
+          "topic": "/robot_description",
+          "framePrefix": "",
+          "order": 1,
+          "links": {
+            "palm_force_sensor": {
+              "visible": true
+            }
+          },
+          "axisScale": 1,
+          "opacity": 1
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {},
+      "followTf": "world",
+      "synchronize": false
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {
+    "cf2023d4-f69a-4cdf-974d-a8a8e67dc952": {
+      "sourceCode": "import { Message, Time } from \"./types.ts\";\n\ntype VisibilityCmd = {\n  header?: { stamp?: Time };\n  show?: boolean; // custom message field\n  data?: boolean; // std_msgs/Bool-style field\n};\n\ntype InputEvent = {\n  topic: string;\n  message: VisibilityCmd;\n  receiveTime?: Time;\n};\n\ntype Output = Message<\"foxglove.SceneUpdate\">;\n\n// Change this only if your control topic name is different.\n// Important: this topic must already exist in Foxglove's current data source.\n// ros2 topic pub /palm_force_sensor/show std_msgs/msg/Bool \"{data: true}\" -1\nexport const inputs = [\"/palm_force_sensor/show\"];\nexport const output = \"/foxglove/palm_force_sensor_visibility\";\n\n// Attach to the URDF/TF frame of your link\nconst PARENT_FRAME = \"palm_force_sensor\";\n\n// Stable ID for add/replace/delete\nconst ENTITY_ID = \"palm_force_sensor_visual\";\n\nfunction stampFrom(event: InputEvent): Time {\n  return (\n    event.message.header?.stamp ?? event.receiveTime ?? { sec: 0, nsec: 0 }\n  );\n}\n\nfunction identityQuat() {\n  return { x: 0, y: 0, z: 0, w: 1 };\n}\n\nexport default function script(event: InputEvent): Output {\n  const stamp = stampFrom(event);\n  const show = event.message.show ?? event.message.data ?? false;\n\n  if (!show) {\n    return {\n      deletions: [\n        {\n          timestamp: stamp,\n          type: 0, // MATCHING_ID\n          id: ENTITY_ID,\n        },\n      ],\n      entities: [],\n    };\n  }\n\n  return {\n    deletions: [],\n    entities: [\n      {\n        timestamp: stamp,\n        frame_id: PARENT_FRAME,\n        id: ENTITY_ID,\n        lifetime: { sec: 0, nsec: 0 },\n        frame_locked: true,\n\n        metadata: [],\n        arrows: [],\n        spheres: [],\n        cylinders: [],\n        lines: [],\n        triangles: [],\n        models: [],\n\n        cubes: [\n          {\n            pose: {\n              position: { x: 0.0, y: 0.0, z: 0.0 },\n              orientation: identityQuat(),\n            },\n            size: { x: 0.03, y: 0.02, z: 0.01 },\n            color: { r: 0.9, g: 0.2, b: 0.2, a: 0.9 },\n          },\n        ],\n\n        texts: [],\n      },\n    ],\n  };\n}\n",
+      "name": "toggle_tictile_area"
+    }
+  },
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "direction": "row",
+    "first": "Tab!2c6zykf",
+    "second": "3D!5hprbx",
+    "splitPercentage": 50.34843205574913
+  }
+}
