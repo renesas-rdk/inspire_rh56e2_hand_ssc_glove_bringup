@@ -146,6 +146,34 @@ cube is drawn on the corresponding sensor link (`palm_force_sensor`,
 `thumb_force_sensor_3`, `index_force_sensor_2`, …). Subscribe the 3D panel to
 `/foxglove/tactile_pad_visibility` to see the overlay.
 
+## Foxglove layouts and extension
+
+`config/foxglove/` ships three layouts and the companion extension `.foxe`:
+
+| File | Purpose |
+|---|---|
+| `hand_w_tactile_glove_ui_ext.json` | **Recommended.** Uses the custom Hand Console + Tactile Pads panels from the extension below. |
+| `hand_w_tactile_glove_ui.json` | Plain UI layout (built-in panels only). |
+| `hand_w_tactile_glove_dbg.json` | Debug layout with raw topic / RawMessages views. |
+| `renesasuxsst.foxglove-inspire-hand-panels-0.1.0.foxe` | Companion Foxglove extension. Source: [`foxglove_inspire_hand_panels/`](../../../../../foxglove_inspire_hand_panels/). |
+
+### One-time: install the extension
+
+1. Open Foxglove Studio (Desktop).
+2. *Settings → Extensions → Install from file…*
+3. Pick `config/foxglove/renesasuxsst.foxglove-inspire-hand-panels-0.1.0.foxe`.
+4. Restart Foxglove Studio (or reload the panel registry).
+
+The extension registers two panels (*Inspire Hand Console*, *Inspire Tactile Pads*) and two message converters that turn `/dynamic_joint_states` and the tactile broadcaster's `names`/`values` pair into name-keyed topics `/inspire_hand/joints` and `/tactile_glove/pads` (used by the plot panels in the layout).
+
+### Per-session: load the layout
+
+1. Launch the bringup (see [Launch](#launch)). It auto-starts `foxglove_bridge` on port 8765.
+2. In Foxglove Studio, *Open connection… → Foxglove WebSocket → `ws://<host>:8765`*.
+3. *Layout → Import from file… → `config/foxglove/hand_w_tactile_glove_ui_ext.json`*.
+
+You should now see the Hand Console + Tactile Pads on the left, the URDF in the 3D panel, and the Joint Position / Joint Force / Tactile Pad Amplitude tabs on the right.
+
 ## Notes
 - The glove URDF is attached to the hand's `base` link with prefix `glove_`, so all glove links/joints are namespaced (`glove_glove_base`, `glove_pad_*`, etc.) while hand links keep their original names.
 - `/joint_states` is owned by `joint_state_publisher` (computing mimic joints from `/joint_states_hw`) so Foxglove TF reflects the full hand mesh.
