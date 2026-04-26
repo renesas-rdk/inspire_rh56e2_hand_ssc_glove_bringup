@@ -48,6 +48,24 @@ ros2 launch inspire_rh56e2_hand_ssc_glove_bringup \
   glove_serial_port:=/dev/ttyUSB1
 ```
 
+### Mixed: real hand + mock glove
+```bash
+ros2 launch inspire_rh56e2_hand_ssc_glove_bringup \
+  inspire_rh56e2_hand_ssc_glove.launch.py \
+  hand_use_mock_hardware:=false \
+  glove_use_mock_hardware:=true \
+  hand_serial_port:=/dev/ttyUSB0
+```
+
+### Mixed: mock hand + real glove
+```bash
+ros2 launch inspire_rh56e2_hand_ssc_glove_bringup \
+  inspire_rh56e2_hand_ssc_glove.launch.py \
+  hand_use_mock_hardware:=true \
+  glove_use_mock_hardware:=false \
+  glove_serial_port:=/dev/ttyUSB1
+```
+
 ### Right hand
 ```bash
 ros2 launch inspire_rh56e2_hand_ssc_glove_bringup \
@@ -60,7 +78,9 @@ Then connect Foxglove Studio to `ws://<host>:8765`.
 
 | Argument | Default | Description |
 |---|---|---|
-| `use_mock_hardware` | `true` | Use `mock_components/GenericSystem` for both hand and glove. Also auto-enables the fake tactile glove broadcaster (see [Mock-mode tactile contact](#mock-mode-tactile-contact)). |
+| `use_mock_hardware` | `true` | Shared default for both hand and glove. Auto-applies to whichever of `hand_use_mock_hardware` / `glove_use_mock_hardware` is left unset. |
+| `hand_use_mock_hardware` | *(empty → falls back to `use_mock_hardware`)* | Use `mock_components/GenericSystem` for the hand only. |
+| `glove_use_mock_hardware` | *(empty → falls back to `use_mock_hardware`)* | Use `mock_components/GenericSystem` for the glove only. When true the real `tactile_glove_state_broadcaster` is replaced by `fake_tactile_glove_broadcaster.py` (see [Mock-mode tactile contact](#mock-mode-tactile-contact)). |
 | `hand_side` | `left` | `left` or `right` |
 | `hand_speed` | `1000` | Hand motor speed (0–1000) |
 | `hand_baudrate` | `115200` | Hand serial baud rate |

@@ -28,8 +28,9 @@
   <xacro:arg name="glove_pad_aux_amp_ref" default="0"/>
   <xacro:arg name="glove_prefix" default="glove_"/>
 
-  <!-- Shared mock-hardware flag (applies to both hand and glove) -->
-  <xacro:arg name="use_mock_hardware" default="false"/>
+  <!-- Per-component mock-hardware flags (independent for hand and glove) -->
+  <xacro:arg name="hand_use_mock_hardware" default="false"/>
+  <xacro:arg name="glove_use_mock_hardware" default="false"/>
 
   <!-- World root link -->
   <link name="world"/>
@@ -50,7 +51,7 @@
     serial_port="$(arg hand_serial_port)"
     baudrate="$(arg hand_baudrate)"
     hand_speed="$(arg hand_speed)"
-    use_mock_hardware="$(arg use_mock_hardware)"
+    use_mock_hardware="$(arg hand_use_mock_hardware)"
     prefix="$(arg hand_prefix)"
   />
 
@@ -67,7 +68,7 @@
     pad_thumb_amp_ref="$(arg glove_pad_thumb_amp_ref)"
     pad_palm_amp_ref="$(arg glove_pad_palm_amp_ref)"
     pad_aux_amp_ref="$(arg glove_pad_aux_amp_ref)"
-    use_mock_hardware="$(arg use_mock_hardware)"
+    use_mock_hardware="$(arg glove_use_mock_hardware)"
     prefix="$(arg glove_prefix)"
   />
 

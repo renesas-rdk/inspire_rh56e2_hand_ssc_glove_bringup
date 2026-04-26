@@ -23,15 +23,29 @@ Spawns:
   - foxglove_bridge (single instance on port 8765)
 
 Usage:
-  # Mock hardware
+  # Both mock (default)
   ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
        inspire_rh56e2_hand_ssc_glove.launch.py use_mock_hardware:=true
 
-  # Real hardware
+  # Both real
   ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
        inspire_rh56e2_hand_ssc_glove.launch.py
        use_mock_hardware:=false
        hand_serial_port:=/dev/ttyUSB0
+       glove_serial_port:=/dev/ttyUSB1
+
+  # Real hand + mock glove
+  ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
+       inspire_rh56e2_hand_ssc_glove.launch.py
+       hand_use_mock_hardware:=false
+       glove_use_mock_hardware:=true
+       hand_serial_port:=/dev/ttyUSB0
+
+  # Mock hand + real glove
+  ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
+       inspire_rh56e2_hand_ssc_glove.launch.py
+       hand_use_mock_hardware:=true
+       glove_use_mock_hardware:=false
        glove_serial_port:=/dev/ttyUSB1
 """
 
@@ -65,6 +79,8 @@ def _load_amp_refs(path: str) -> dict:
 
 def launch_setup(context, *args, **kwargs) -> List:
     use_mock_hardware = LaunchConfiguration('use_mock_hardware').perform(context)
+    hand_use_mock_hardware = LaunchConfiguration('hand_use_mock_hardware').perform(context)
+    glove_use_mock_hardware = LaunchConfiguration('glove_use_mock_hardware').perform(context)
     hand_side = LaunchConfiguration('hand_side').perform(context)
     hand_speed = LaunchConfiguration('hand_speed').perform(context)
     hand_baudrate = LaunchConfiguration('hand_baudrate').perform(context)
@@ -73,6 +89,15 @@ def launch_setup(context, *args, **kwargs) -> List:
     amp_refs_file = LaunchConfiguration('amp_refs_file').perform(context)
     init_sequence_file = LaunchConfiguration('init_sequence_file').perform(context)
     gripper_mapping = LaunchConfiguration('gripper_mapping').perform(context)
+
+    # Resolve per-component mock flags. Empty string falls back to the shared
+    # `use_mock_hardware` value, so legacy invocations keep working unchanged.
+    if hand_use_mock_hardware == '':
+        hand_use_mock_hardware = use_mock_hardware
+    if glove_use_mock_hardware == '':
+        glove_use_mock_hardware = use_mock_hardware
+    hand_mock = hand_use_mock_hardware.lower() == 'true'
+    glove_mock = glove_use_mock_hardware.lower() == 'true'
 
     pkg_share = get_package_share_directory('inspire_rh56e2_hand_ssc_glove_bringup')
     glove_ros2_control_share = get_package_share_directory('ssc_tactile_glove_ros2_control')
@@ -98,7 +123,8 @@ def launch_setup(context, *args, **kwargs) -> List:
         )
 
     xacro_mappings = {
-        'use_mock_hardware': use_mock_hardware,
+        'hand_use_mock_hardware': 'true' if hand_mock else 'false',
+        'glove_use_mock_hardware': 'true' if glove_mock else 'false',
         'hand_serial_port': hand_serial_port,
         'hand_baudrate': hand_baudrate,
         'hand_speed': hand_speed,
@@ -116,7 +142,7 @@ def launch_setup(context, *args, **kwargs) -> List:
     ).toxml()
     robot_description = {'robot_description': robot_description_raw}
 
-    if use_mock_hardware.lower() == 'true':
+    if hand_mock:
         controller_manager_yaml = os.path.join(
             pkg_share, 'config', 'controller', 'controller_manager_mock.yaml'
         )
@@ -209,7 +235,7 @@ def launch_setup(context, *args, **kwargs) -> List:
         ),
     ]
 
-    fake_tactile = use_mock_hardware.lower() == 'true'
+    fake_tactile = glove_mock
     if fake_tactile:
         nodes.append(
             Node(
@@ -265,12 +291,27 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument(
             'use_mock_hardware',
             default_value='true',
-            description='Use mock_components/GenericSystem for both hand and glove. '
-                        'When true the real tactile_glove_state_broadcaster is also '
-                        'replaced by a fake Python node that mirrors its topic shape '
-                        'and lets contact bits be driven from /fake_tactile_glove_contact '
-                        '(std_msgs/Float64MultiArray), since mock components only emit '
-                        'zero values.',
+            description='Shared default for both hand and glove mock-hardware mode. '
+                        'Override per-component with hand_use_mock_hardware / '
+                        'glove_use_mock_hardware. When the glove component is mocked '
+                        'the real tactile_glove_state_broadcaster is replaced by a '
+                        'fake Python node that mirrors its topic shape and lets '
+                        'contact bits be driven from /fake_tactile_glove_contact '
+                        '(std_msgs/Float64MultiArray), since mock components only '
+                        'emit zero values.',
+        ),
+        DeclareLaunchArgument(
+            'hand_use_mock_hardware',
+            default_value='',
+            description='Use mock_components/GenericSystem for the hand (true/false). '
+                        'Empty string falls back to use_mock_hardware.',
+        ),
+        DeclareLaunchArgument(
+            'glove_use_mock_hardware',
+            default_value='',
+            description='Use mock_components/GenericSystem + fake tactile broadcaster '
+                        'for the glove (true/false). Empty string falls back to '
+                        'use_mock_hardware.',
         ),
         DeclareLaunchArgument(
             'hand_side',
