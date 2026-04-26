@@ -213,8 +213,7 @@
           "lineWidth": 1,
           "visible": false,
           "axisSize": 0.05
-        },
-        "backgroundColor": "#111a24"
+        }
       },
       "transforms": {
         "frame:thumb_distal": {

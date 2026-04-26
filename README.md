@@ -175,13 +175,13 @@ cube is drawn on the corresponding sensor link (`palm_force_sensor`,
 | `hand_w_tactile_glove_ui_ext.json` | **Recommended.** Uses the custom Hand Console + Tactile Pads panels from the extension below. |
 | `hand_w_tactile_glove_ui.json` | Plain UI layout (built-in panels only). |
 | `hand_w_tactile_glove_dbg.json` | Debug layout with raw topic / RawMessages views. |
-| `renesasuxsst.foxglove-inspire-hand-panels-0.1.0.foxe` | Companion Foxglove extension. Source: [`foxglove_inspire_hand_panels/`](../../../../../foxglove_inspire_hand_panels/). |
+| `renesasuxsst.foxglove-inspire-hand-panels-1.0.0.foxe` | Companion Foxglove extension. Source: [`foxglove_inspire_hand_panels/`](../../../../../foxglove_inspire_hand_panels/). |
 
 ### One-time: install the extension
 
 1. Open Foxglove Studio (Desktop).
 2. *Settings → Extensions → Install from file…*
-3. Pick `config/foxglove/renesasuxsst.foxglove-inspire-hand-panels-0.1.0.foxe`.
+3. Pick `config/foxglove/renesasuxsst.foxglove-inspire-hand-panels-1.0.0.foxe`.
 4. Restart Foxglove Studio (or reload the panel registry).
 
 The extension registers two panels (*Inspire Hand Console*, *Inspire Tactile Pads*) and two message converters that turn `/dynamic_joint_states` and the tactile broadcaster's `names`/`values` pair into name-keyed topics `/inspire_hand/joints` and `/tactile_glove/pads` (used by the plot panels in the layout).
@@ -193,6 +193,18 @@ The extension registers two panels (*Inspire Hand Console*, *Inspire Tactile Pad
 3. *Layout → Import from file… → `config/foxglove/hand_w_tactile_glove_ui_ext.json`*.
 
 You should now see the Hand Console + Tactile Pads on the left, the URDF in the 3D panel, and the Joint Position / Joint Force / Tactile Pad Amplitude tabs on the right.
+
+### Display recommendation (Dark theme)
+
+For the clearest contrast in the custom Hand Console and Tactile Pads panels,
+use Foxglove in **Dark** appearance mode:
+
+1. Open *Settings* in Foxglove Studio.
+2. Go to *Appearance*.
+3. Set Theme to **Dark** (or **Follow System** if your OS is already in dark mode).
+
+The extension panels auto-follow Foxglove theme settings (Dark/Light/Follow System),
+but the dark palette is recommended for best visual readability during operation.
 
 ## Notes
 - The glove URDF is attached to the hand's `base` link with prefix `glove_`, so all glove links/joints are namespaced (`glove_glove_base`, `glove_pad_*`, etc.) while hand links keep their original names.
