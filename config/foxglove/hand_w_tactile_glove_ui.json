@@ -8,14 +8,6 @@
       "topicName": "/inspire_rh56e2_hand_joint_position_controller/commands",
       "datatype": "std_msgs/msg/Float64MultiArray"
     },
-    "Publish!t92695": {
-      "buttonText": "Publish Force Thresholds",
-      "buttonTooltip": "",
-      "advancedView": true,
-      "value": "{\n  \"layout\": {\n    \"dim\": [\n      {\n        \"label\": \"\",\n        \"size\": 0,\n        \"stride\": 0\n      }\n    ],\n    \"data_offset\": 0\n  },\n  \"data\": [\n    300, 300, 300, 300, 300, 300\n  ]\n}",
-      "topicName": "/inspire_rh56e2_hand_force_threshold_controller/commands",
-      "datatype": "std_msgs/msg/Float64MultiArray"
-    },
     "Publish!49z8ibr": {
       "buttonText": "Publish Gripper Command",
       "buttonTooltip": "",
@@ -24,15 +16,109 @@
       "topicName": "/gripper_command",
       "datatype": "control_msgs/msg/GripperCommand"
     },
+    "Publish!t92695": {
+      "buttonText": "Publish Force Thresholds",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"layout\": {\n    \"dim\": [\n      {\n        \"label\": \"\",\n        \"size\": 0,\n        \"stride\": 0\n      }\n    ],\n    \"data_offset\": 0\n  },\n  \"data\": [\n    300, 300, 300, 300, 300, 300\n  ]\n}",
+      "topicName": "/inspire_rh56e2_hand_force_threshold_controller/commands",
+      "datatype": "std_msgs/msg/Float64MultiArray"
+    },
+    "Publish!mqsl6g": {
+      "topicName": "/fake_tactile_glove_contact",
+      "datatype": "std_msgs/msg/Float64MultiArray",
+      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[1,0,0,0,0,0]}",
+      "buttonText": "Only Thumb",
+      "buttonColor": "#3a7ce0",
+      "advancedView": false
+    },
+    "Publish!x6y704": {
+      "topicName": "/fake_tactile_glove_contact",
+      "datatype": "std_msgs/msg/Float64MultiArray",
+      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,1,0,0,0]}",
+      "buttonText": "Only Middle",
+      "buttonColor": "#3a7ce0",
+      "advancedView": false
+    },
+    "Publish!1kalrlp": {
+      "topicName": "/fake_tactile_glove_contact",
+      "datatype": "std_msgs/msg/Float64MultiArray",
+      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,0,0,1,0]}",
+      "buttonText": "Only Pinky",
+      "buttonColor": "#3a7ce0",
+      "advancedView": false
+    },
+    "Publish!1a9zoqb": {
+      "topicName": "/fake_tactile_glove_contact",
+      "datatype": "std_msgs/msg/Float64MultiArray",
+      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,1,0,0,0,0]}",
+      "buttonText": "Only Index",
+      "buttonColor": "#3a7ce0",
+      "advancedView": false
+    },
+    "Publish!1uda717": {
+      "topicName": "/fake_tactile_glove_contact",
+      "datatype": "std_msgs/msg/Float64MultiArray",
+      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,0,1,0,0]}",
+      "buttonText": "Only Ring",
+      "buttonColor": "#3a7ce0",
+      "advancedView": false
+    },
+    "Publish!6yr0go": {
+      "topicName": "/fake_tactile_glove_contact",
+      "datatype": "std_msgs/msg/Float64MultiArray",
+      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,0,0,0,1]}",
+      "buttonText": "Only Palm",
+      "buttonColor": "#3a7ce0",
+      "advancedView": false
+    },
+    "Publish!4jzo0da": {
+      "topicName": "/fake_tactile_glove_contact",
+      "datatype": "std_msgs/msg/Float64MultiArray",
+      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,0,0,0,0]}",
+      "buttonText": "All Off",
+      "buttonColor": "#454a54",
+      "advancedView": false
+    },
     "Plot!hndpos": {
       "foxglovePanelTitle": "Joint Position",
       "paths": [
-        { "value": "/inspire_hand/joints_flat.data[0]",  "enabled": true, "label": "thumb_yaw",   "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[3]",  "enabled": true, "label": "thumb_pitch", "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[6]",  "enabled": true, "label": "index",       "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[9]",  "enabled": true, "label": "middle",      "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[12]", "enabled": true, "label": "ring",        "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[15]", "enabled": true, "label": "pinky",       "timestampMethod": "receiveTime" }
+        {
+          "value": "/inspire_hand/joints_flat.data[0]",
+          "enabled": true,
+          "label": "thumb_yaw",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[3]",
+          "enabled": true,
+          "label": "thumb_pitch",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[6]",
+          "enabled": true,
+          "label": "index",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[9]",
+          "enabled": true,
+          "label": "middle",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[12]",
+          "enabled": true,
+          "label": "ring",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[15]",
+          "enabled": true,
+          "label": "pinky",
+          "timestampMethod": "receiveTime"
+        }
       ],
       "showXAxisLabels": true,
       "showYAxisLabels": true,
@@ -46,12 +132,42 @@
     "Plot!hndfrc": {
       "foxglovePanelTitle": "Joint Force",
       "paths": [
-        { "value": "/inspire_hand/joints_flat.data[2]",  "enabled": true, "label": "thumb_yaw",   "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[5]",  "enabled": true, "label": "thumb_pitch", "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[8]",  "enabled": true, "label": "index",       "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[11]", "enabled": true, "label": "middle",      "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[14]", "enabled": true, "label": "ring",        "timestampMethod": "receiveTime" },
-        { "value": "/inspire_hand/joints_flat.data[17]", "enabled": true, "label": "pinky",       "timestampMethod": "receiveTime" }
+        {
+          "value": "/inspire_hand/joints_flat.data[2]",
+          "enabled": true,
+          "label": "thumb_yaw",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[5]",
+          "enabled": true,
+          "label": "thumb_pitch",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[8]",
+          "enabled": true,
+          "label": "index",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[11]",
+          "enabled": true,
+          "label": "middle",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[14]",
+          "enabled": true,
+          "label": "ring",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/inspire_hand/joints_flat.data[17]",
+          "enabled": true,
+          "label": "pinky",
+          "timestampMethod": "receiveTime"
+        }
       ],
       "showXAxisLabels": true,
       "showYAxisLabels": true,
@@ -61,58 +177,46 @@
       "isSynced": true,
       "xAxisVal": "timestamp",
       "sidebarDimension": 240
-    },
-    "Indicator!padalm": {
-      "path": "/tactile_glove/pads_flat.data[0]",
-      "style": "background",
-      "fallbackColor": "#1f1f1f",
-      "fallbackLabel": "PALM",
-      "rules": [{ "operator": ">", "rawValue": "0.5", "color": "#e0533a", "label": "PALM" }]
-    },
-    "Indicator!padthm": {
-      "path": "/tactile_glove/pads_flat.data[4]",
-      "style": "background",
-      "fallbackColor": "#1f1f1f",
-      "fallbackLabel": "THUMB",
-      "rules": [{ "operator": ">", "rawValue": "0.5", "color": "#e0533a", "label": "THUMB" }]
-    },
-    "Indicator!padidx": {
-      "path": "/tactile_glove/pads_flat.data[8]",
-      "style": "background",
-      "fallbackColor": "#1f1f1f",
-      "fallbackLabel": "INDEX",
-      "rules": [{ "operator": ">", "rawValue": "0.5", "color": "#e0533a", "label": "INDEX" }]
-    },
-    "Indicator!padmid": {
-      "path": "/tactile_glove/pads_flat.data[12]",
-      "style": "background",
-      "fallbackColor": "#1f1f1f",
-      "fallbackLabel": "MIDDLE",
-      "rules": [{ "operator": ">", "rawValue": "0.5", "color": "#e0533a", "label": "MIDDLE" }]
-    },
-    "Indicator!padrng": {
-      "path": "/tactile_glove/pads_flat.data[16]",
-      "style": "background",
-      "fallbackColor": "#1f1f1f",
-      "fallbackLabel": "RING",
-      "rules": [{ "operator": ">", "rawValue": "0.5", "color": "#e0533a", "label": "RING" }]
-    },
-    "Indicator!padpnk": {
-      "path": "/tactile_glove/pads_flat.data[20]",
-      "style": "background",
-      "fallbackColor": "#1f1f1f",
-      "fallbackLabel": "PINKY",
-      "rules": [{ "operator": ">", "rawValue": "0.5", "color": "#e0533a", "label": "PINKY" }]
     },
     "Plot!tacamp": {
       "foxglovePanelTitle": "Tactile Pad Amplitude",
       "paths": [
-        { "value": "/tactile_glove/pads_flat.data[1]",  "enabled": true, "label": "palm",   "timestampMethod": "receiveTime" },
-        { "value": "/tactile_glove/pads_flat.data[5]",  "enabled": true, "label": "thumb",  "timestampMethod": "receiveTime" },
-        { "value": "/tactile_glove/pads_flat.data[9]",  "enabled": true, "label": "index",  "timestampMethod": "receiveTime" },
-        { "value": "/tactile_glove/pads_flat.data[13]", "enabled": true, "label": "middle", "timestampMethod": "receiveTime" },
-        { "value": "/tactile_glove/pads_flat.data[17]", "enabled": true, "label": "ring",   "timestampMethod": "receiveTime" },
-        { "value": "/tactile_glove/pads_flat.data[21]", "enabled": true, "label": "pinky",  "timestampMethod": "receiveTime" }
+        {
+          "value": "/tactile_glove/pads_flat.data[1]",
+          "enabled": true,
+          "label": "palm",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/tactile_glove/pads_flat.data[5]",
+          "enabled": true,
+          "label": "thumb",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/tactile_glove/pads_flat.data[9]",
+          "enabled": true,
+          "label": "index",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/tactile_glove/pads_flat.data[13]",
+          "enabled": true,
+          "label": "middle",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/tactile_glove/pads_flat.data[17]",
+          "enabled": true,
+          "label": "ring",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/tactile_glove/pads_flat.data[21]",
+          "enabled": true,
+          "label": "pinky",
+          "timestampMethod": "receiveTime"
+        }
       ],
       "showXAxisLabels": true,
       "showYAxisLabels": true,
@@ -123,174 +227,55 @@
       "xAxisVal": "timestamp",
       "sidebarDimension": 240
     },
-    "Publish!2ywnd29": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\n  \"layout\": {\n    \"dim\": [\n      {\n        \"label\": \"\",\n        \"size\": 0,\n        \"stride\": 0\n      }\n    ],\n    \"data_offset\": 0\n  },\n  \"data\": [\n    0, 0, 1, 0, 1, 1\n  ]\n}",
-      "buttonText": "Publish Custom",
-      "advancedView": true
-    },
-    "Publish!fcoff": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,0,0,0,0]}",
-      "buttonText": "All Off",
-      "buttonColor": "#454a54",
-      "advancedView": false
-    },
-    "Publish!fcon": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[1,1,1,1,1,1]}",
-      "buttonText": "All On",
-      "buttonColor": "#e0533a",
-      "advancedView": false
-    },
-    "Publish!fcthm": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[1,0,0,0,0,0]}",
-      "buttonText": "Only Thumb",
-      "buttonColor": "#3a7ce0",
-      "advancedView": false
-    },
-    "Publish!fcidx": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,1,0,0,0,0]}",
-      "buttonText": "Only Index",
-      "buttonColor": "#3a7ce0",
-      "advancedView": false
-    },
-    "Publish!fcmid": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,1,0,0,0]}",
-      "buttonText": "Only Middle",
-      "buttonColor": "#3a7ce0",
-      "advancedView": false
-    },
-    "Publish!fcrng": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,0,1,0,0]}",
-      "buttonText": "Only Ring",
-      "buttonColor": "#3a7ce0",
-      "advancedView": false
-    },
-    "Publish!fcpnk": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,0,0,1,0]}",
-      "buttonText": "Only Pinky",
-      "buttonColor": "#3a7ce0",
-      "advancedView": false
-    },
-    "Publish!fcplm": {
-      "topicName": "/fake_tactile_glove_contact",
-      "datatype": "std_msgs/msg/Float64MultiArray",
-      "value": "{\"layout\":{\"dim\":[],\"data_offset\":0},\"data\":[0,0,0,0,0,1]}",
-      "buttonText": "Only Palm",
-      "buttonColor": "#3a7ce0",
-      "advancedView": false
-    },
     "Tab!2c6zykf": {
-      "activeTabIdx": 2,
+      "activeTabIdx": 0,
       "tabs": [
         {
-          "title": "Command",
+          "title": "Joint Command",
           "layout": {
-            "first": {
-              "first": "Publish!3ve7a3k",
-              "second": "Publish!t92695",
-              "direction": "row"
-            },
+            "first": "Publish!3ve7a3k",
             "second": "Publish!49z8ibr",
             "direction": "column",
-            "splitPercentage": 68.56347826086957
+            "splitPercentage": 58.62294130450555
           }
         },
         {
-          "title": "Force Sensor",
+          "title": "Sensor Command",
           "layout": {
-            "first": "Plot!hndpos",
-            "second": "Plot!hndfrc",
-            "direction": "column",
-            "splitPercentage": 50
-          }
-        },
-        {
-          "title": "Tactile Sensor",
-          "layout": {
-            "first": {
+            "first": "Publish!t92695",
+            "second": {
               "first": {
-                "first": "Indicator!padalm",
-                "second": "Indicator!padthm",
-                "direction": "column",
-                "splitPercentage": 50
-              },
-              "second": {
                 "first": {
-                  "first": "Indicator!padidx",
-                  "second": "Indicator!padmid",
+                  "first": "Publish!mqsl6g",
+                  "second": {
+                    "first": "Publish!x6y704",
+                    "second": "Publish!1kalrlp",
+                    "direction": "column",
+                    "splitPercentage": 50
+                  },
                   "direction": "column",
-                  "splitPercentage": 50
+                  "splitPercentage": 33.333333
                 },
                 "second": {
-                  "first": "Indicator!padrng",
-                  "second": "Indicator!padpnk",
+                  "first": "Publish!1a9zoqb",
+                  "second": {
+                    "first": "Publish!1uda717",
+                    "second": "Publish!6yr0go",
+                    "direction": "column",
+                    "splitPercentage": 50
+                  },
                   "direction": "column",
-                  "splitPercentage": 50
+                  "splitPercentage": 33.333333
                 },
                 "direction": "row",
                 "splitPercentage": 50
               },
-              "direction": "row",
-              "splitPercentage": 33.333
-            },
-            "second": {
-              "first": "Plot!tacamp",
-              "second": {
-                "first": {
-                  "first": {
-                    "first": "Publish!fcoff",
-                    "second": "Publish!fcon",
-                    "direction": "row",
-                    "splitPercentage": 50
-                  },
-                  "second": {
-                    "first": "Publish!fcthm",
-                    "second": "Publish!fcidx",
-                    "direction": "row",
-                    "splitPercentage": 50
-                  },
-                  "direction": "row",
-                  "splitPercentage": 50
-                },
-                "second": {
-                  "first": {
-                    "first": "Publish!fcmid",
-                    "second": "Publish!fcrng",
-                    "direction": "row",
-                    "splitPercentage": 50
-                  },
-                  "second": {
-                    "first": "Publish!fcpnk",
-                    "second": "Publish!fcplm",
-                    "direction": "row",
-                    "splitPercentage": 50
-                  },
-                  "direction": "row",
-                  "splitPercentage": 50
-                },
-                "direction": "column",
-                "splitPercentage": 50
-              },
+              "second": "Publish!4jzo0da",
               "direction": "column",
-              "splitPercentage": 60
+              "splitPercentage": 75
             },
             "direction": "column",
-            "splitPercentage": 35
+            "splitPercentage": 58.62294130450555
           }
         }
       ]
@@ -298,13 +283,13 @@
     "3D!5hprbx": {
       "cameraState": {
         "perspective": true,
-        "distance": 0.8315598717143735,
-        "phi": 64.21332895901655,
-        "thetaOffset": -107.77408490483101,
+        "distance": 0.6434451771225262,
+        "phi": 64.21332895901658,
+        "thetaOffset": -107.77408490483103,
         "targetOffset": [
-          -0.13665097013745592,
-          -0.05366655480292634,
-          -7.489135889400855e-19
+          -0.26302010308219864,
+          -0.0812286067125935,
+          -7.489135889400847e-19
         ],
         "target": [
           0,
@@ -413,16 +398,123 @@
       "imageMode": {},
       "followTf": "world",
       "synchronize": false
+    },
+    "Indicator!3atmjg1": {
+      "path": "/tactile_glove/pads_flat.data[4]",
+      "style": "background",
+      "fallbackColor": "#1f1f1f",
+      "fallbackLabel": "THUMB",
+      "rules": [
+        {
+          "operator": ">",
+          "rawValue": "0.5",
+          "color": "#e0533a",
+          "label": "THUMB"
+        }
+      ],
+      "fontSize": 22
+    },
+    "Indicator!4f8pqws": {
+      "path": "/tactile_glove/pads_flat.data[8]",
+      "style": "background",
+      "fallbackColor": "#1f1f1f",
+      "fallbackLabel": "INDEX",
+      "rules": [
+        {
+          "operator": ">",
+          "rawValue": "0.5",
+          "color": "#e0533a",
+          "label": "INDEX"
+        }
+      ],
+      "fontSize": 22
+    },
+    "Indicator!2j4qpyl": {
+      "path": "/tactile_glove/pads_flat.data[12]",
+      "style": "background",
+      "fallbackColor": "#1f1f1f",
+      "fallbackLabel": "MIDDLE",
+      "rules": [
+        {
+          "operator": ">",
+          "rawValue": "0.5",
+          "color": "#e0533a",
+          "label": "MIDDLE"
+        }
+      ],
+      "fontSize": 22
+    },
+    "Indicator!32332qv": {
+      "path": "/tactile_glove/pads_flat.data[16]",
+      "style": "background",
+      "fallbackColor": "#1f1f1f",
+      "fallbackLabel": "RING",
+      "rules": [
+        {
+          "operator": ">",
+          "rawValue": "0.5",
+          "color": "#e0533a",
+          "label": "RING"
+        }
+      ],
+      "fontSize": 22
+    },
+    "Indicator!29jkn1": {
+      "path": "/tactile_glove/pads_flat.data[20]",
+      "style": "background",
+      "fallbackColor": "#1f1f1f",
+      "fallbackLabel": "PINKY",
+      "rules": [
+        {
+          "operator": ">",
+          "rawValue": "0.5",
+          "color": "#e0533a",
+          "label": "PINKY"
+        }
+      ],
+      "fontSize": 22
+    },
+    "Indicator!10s6ls1": {
+      "path": "/tactile_glove/pads_flat.data[0]",
+      "style": "background",
+      "fallbackColor": "#1f1f1f",
+      "fallbackLabel": "PALM",
+      "rules": [
+        {
+          "operator": ">",
+          "rawValue": "0.5",
+          "color": "#e0533a",
+          "label": "PALM"
+        }
+      ],
+      "fontSize": 22
+    },
+    "Tab!plots": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Joint Position",
+          "layout": "Plot!hndpos"
+        },
+        {
+          "title": "Joint Force",
+          "layout": "Plot!hndfrc"
+        },
+        {
+          "title": "Tactile Pad Amplitude",
+          "layout": "Plot!tacamp"
+        }
+      ]
     }
   },
   "globalVariables": {},
   "userNodes": {
     "b7e1a8d4-3c5f-4d92-8a1b-9f6c2d3e4051": {
-      "sourceCode": "import { Message } from \"./types.ts\";\n\n// Foxglove user script: flatten /dynamic_joint_states into a stable, joint-name\n// indexed Float64MultiArray so Plot panels can address each joint/interface by\n// a fixed data[] index regardless of the order in which controller_manager\n// happens to publish entries.\n//\n// Output indexing: data[j * 3 + i] where\n//   j \u2208 JOINTS index (see below)\n//   i \u2208 {position:0, velocity:1, force:2}\n\ntype InterfaceValue = { interface_names: string[]; values: number[] };\ntype DynamicJointState = {\n  joint_names: string[];\n  interface_values: InterfaceValue[];\n};\n\ntype InputEvent = { topic: \"/dynamic_joint_states\"; message: DynamicJointState };\ntype Float64MultiArray = Message<\"std_msgs/msg/Float64MultiArray\">;\n\nconst JOINTS = [\n  \"thumb_proximal_yaw_joint\",\n  \"thumb_proximal_pitch_joint\",\n  \"index_proximal_joint\",\n  \"middle_proximal_joint\",\n  \"ring_proximal_joint\",\n  \"pinky_proximal_joint\",\n];\nconst INTERFACES = [\"position\", \"velocity\", \"force\"];\nconst N = JOINTS.length * INTERFACES.length;\n\nexport const inputs = [\"/dynamic_joint_states\"];\nexport const output = \"/inspire_hand/joints_flat\";\n\nexport default function script(event: InputEvent): Float64MultiArray {\n  const out: number[] = new Array(N).fill(0);\n  const names = event.message.joint_names ?? [];\n  const ivs   = event.message.interface_values ?? [];\n\n  for (let j = 0; j < JOINTS.length; j++) {\n    const srcIdx = names.indexOf(JOINTS[j]);\n    if (srcIdx < 0) continue;\n    const iv = ivs[srcIdx];\n    if (!iv) continue;\n    for (let i = 0; i < INTERFACES.length; i++) {\n      const valIdx = iv.interface_names.indexOf(INTERFACES[i]);\n      if (valIdx >= 0 && iv.values[valIdx] !== undefined) {\n        out[j * INTERFACES.length + i] = iv.values[valIdx];\n      }\n    }\n  }\n\n  return {\n    layout: {\n      dim: [\n        { label: \"joint\",     size: JOINTS.length,     stride: N },\n        { label: \"interface\", size: INTERFACES.length, stride: INTERFACES.length },\n      ],\n      data_offset: 0,\n    },\n    data: Float64Array.from(out),\n  };\n}\n",
+      "sourceCode": "import { Message } from \"./types.ts\";\n\n// Foxglove user script: flatten /dynamic_joint_states into a stable, joint-name\n// indexed Float64MultiArray so Plot panels can address each joint/interface by\n// a fixed data[] index regardless of the order in which controller_manager\n// happens to publish entries.\n//\n// Output indexing: data[j * 3 + i] where\n//   j ∈ JOINTS index (see below)\n//   i ∈ {position:0, velocity:1, force:2}\n\ntype InterfaceValue = { interface_names: string[]; values: number[] };\ntype DynamicJointState = {\n  joint_names: string[];\n  interface_values: InterfaceValue[];\n};\n\ntype InputEvent = { topic: \"/dynamic_joint_states\"; message: DynamicJointState };\ntype Float64MultiArray = Message<\"std_msgs/msg/Float64MultiArray\">;\n\nconst JOINTS = [\n  \"thumb_proximal_yaw_joint\",\n  \"thumb_proximal_pitch_joint\",\n  \"index_proximal_joint\",\n  \"middle_proximal_joint\",\n  \"ring_proximal_joint\",\n  \"pinky_proximal_joint\",\n];\nconst INTERFACES = [\"position\", \"velocity\", \"force\"];\nconst N = JOINTS.length * INTERFACES.length;\n\nexport const inputs = [\"/dynamic_joint_states\"];\nexport const output = \"/inspire_hand/joints_flat\";\n\nexport default function script(event: InputEvent): Float64MultiArray {\n  const out: number[] = new Array(N).fill(0);\n  const names = event.message.joint_names ?? [];\n  const ivs   = event.message.interface_values ?? [];\n\n  for (let j = 0; j < JOINTS.length; j++) {\n    const srcIdx = names.indexOf(JOINTS[j]);\n    if (srcIdx < 0) continue;\n    const iv = ivs[srcIdx];\n    if (!iv) continue;\n    for (let i = 0; i < INTERFACES.length; i++) {\n      const valIdx = iv.interface_names.indexOf(INTERFACES[i]);\n      if (valIdx >= 0 && iv.values[valIdx] !== undefined) {\n        out[j * INTERFACES.length + i] = iv.values[valIdx];\n      }\n    }\n  }\n\n  return {\n    layout: {\n      dim: [\n        { label: \"joint\",     size: JOINTS.length,     stride: N },\n        { label: \"interface\", size: INTERFACES.length, stride: INTERFACES.length },\n      ],\n      data_offset: 0,\n    },\n    data: Float64Array.from(out),\n  };\n}\n",
       "name": "hand_joint_state_flat"
     },
     "a3f0b4c2-1e8d-4f7a-9b3d-2c5e6f7081aa": {
-      "sourceCode": "import { Message, Time } from \"./types.ts\";\n\n// Foxglove user script: republish the tactile-glove broadcaster state as a\n// flat std_msgs/Float64MultiArray with semantic dim labels so Indicator,\n// Gauge, and Plot panels can address each pad/interface by index without\n// relying on dynamic name -> index lookups in the panel UI.\n//\n// Output indexing: data[p * 4 + i] where\n//   p \u2208 {palm:0, thumb:1, index:2, middle:3, ring:4, pinky:5}\n//   i \u2208 {contact:0, amplitude:1, i:2, q:3}\n//\n// e.g. palm/contact   = data[0]\n//      thumb/amplitude = data[5]\n//      pinky/contact   = data[20]\n\ntype KeysMsg = { keys: string[] };\ntype Float64Values = { values: number[]; header?: { stamp?: Time } };\n\ntype InputEvent =\n  | { topic: \"/tactile_glove_state_broadcaster/names\";  message: KeysMsg;       receiveTime?: Time }\n  | { topic: \"/tactile_glove_state_broadcaster/values\"; message: Float64Values; receiveTime?: Time };\n\ntype Float64MultiArray = Message<\"std_msgs/msg/Float64MultiArray\">;\n\nconst PADS = [\"palm\", \"thumb\", \"index\", \"middle\", \"ring\", \"pinky\"];\nconst INTERFACES = [\"contact\", \"amplitude\", \"i\", \"q\"];\nconst N = PADS.length * INTERFACES.length;\n\nexport const inputs = [\n  \"/tactile_glove_state_broadcaster/names\",\n  \"/tactile_glove_state_broadcaster/values\",\n];\nexport const output = \"/tactile_glove/pads_flat\";\n\n// Module-level state: the names topic is transient-local and arrives once.\nlet indexByKey: { [key: string]: number } = {};\nlet lastValues: number[] = new Array(N).fill(0);\n\nfunction buildOutput(values: number[]): Float64MultiArray {\n  return {\n    layout: {\n      dim: [\n        { label: \"pad\",       size: PADS.length,       stride: N },\n        { label: \"interface\", size: INTERFACES.length, stride: INTERFACES.length },\n      ],\n      data_offset: 0,\n    },\n    data: Float64Array.from(values),\n  };\n}\n\nexport default function script(event: InputEvent): Float64MultiArray {\n  if (event.topic === \"/tactile_glove_state_broadcaster/names\") {\n    const next: { [key: string]: number } = {};\n    for (const pad of PADS) {\n      for (const iface of INTERFACES) {\n        const key = `glove_pad_${pad}/${iface}`;\n        const idx = event.message.keys.indexOf(key);\n        if (idx >= 0) next[key] = idx;\n      }\n    }\n    indexByKey = next;\n    return buildOutput(lastValues);\n  }\n\n  const values = event.message.values ?? [];\n  const out: number[] = new Array(N).fill(0);\n  for (let p = 0; p < PADS.length; p++) {\n    for (let i = 0; i < INTERFACES.length; i++) {\n      const src = indexByKey[`glove_pad_${PADS[p]}/${INTERFACES[i]}`];\n      if (src !== undefined && values[src] !== undefined) {\n        out[p * INTERFACES.length + i] = values[src];\n      }\n    }\n  }\n  lastValues = out;\n  return buildOutput(out);\n}\n",
+      "sourceCode": "import { Message, Time } from \"./types.ts\";\n\n// Foxglove user script: republish the tactile-glove broadcaster state as a\n// flat std_msgs/Float64MultiArray with semantic dim labels so Indicator,\n// Gauge, and Plot panels can address each pad/interface by index without\n// relying on dynamic name -> index lookups in the panel UI.\n//\n// Output indexing: data[p * 4 + i] where\n//   p ∈ {palm:0, thumb:1, index:2, middle:3, ring:4, pinky:5}\n//   i ∈ {contact:0, amplitude:1, i:2, q:3}\n//\n// e.g. palm/contact   = data[0]\n//      thumb/amplitude = data[5]\n//      pinky/contact   = data[20]\n\ntype KeysMsg = { keys: string[] };\ntype Float64Values = { values: number[]; header?: { stamp?: Time } };\n\ntype InputEvent =\n  | { topic: \"/tactile_glove_state_broadcaster/names\";  message: KeysMsg;       receiveTime?: Time }\n  | { topic: \"/tactile_glove_state_broadcaster/values\"; message: Float64Values; receiveTime?: Time };\n\ntype Float64MultiArray = Message<\"std_msgs/msg/Float64MultiArray\">;\n\nconst PADS = [\"palm\", \"thumb\", \"index\", \"middle\", \"ring\", \"pinky\"];\nconst INTERFACES = [\"contact\", \"amplitude\", \"i\", \"q\"];\nconst N = PADS.length * INTERFACES.length;\n\nexport const inputs = [\n  \"/tactile_glove_state_broadcaster/names\",\n  \"/tactile_glove_state_broadcaster/values\",\n];\nexport const output = \"/tactile_glove/pads_flat\";\n\n// Module-level state: the names topic is transient-local and arrives once.\nlet indexByKey: { [key: string]: number } = {};\nlet lastValues: number[] = new Array(N).fill(0);\n\nfunction buildOutput(values: number[]): Float64MultiArray {\n  return {\n    layout: {\n      dim: [\n        { label: \"pad\",       size: PADS.length,       stride: N },\n        { label: \"interface\", size: INTERFACES.length, stride: INTERFACES.length },\n      ],\n      data_offset: 0,\n    },\n    data: Float64Array.from(values),\n  };\n}\n\nexport default function script(event: InputEvent): Float64MultiArray {\n  if (event.topic === \"/tactile_glove_state_broadcaster/names\") {\n    const next: { [key: string]: number } = {};\n    for (const pad of PADS) {\n      for (const iface of INTERFACES) {\n        const key = `glove_pad_${pad}/${iface}`;\n        const idx = event.message.keys.indexOf(key);\n        if (idx >= 0) next[key] = idx;\n      }\n    }\n    indexByKey = next;\n    return buildOutput(lastValues);\n  }\n\n  const values = event.message.values ?? [];\n  const out: number[] = new Array(N).fill(0);\n  for (let p = 0; p < PADS.length; p++) {\n    for (let i = 0; i < INTERFACES.length; i++) {\n      const src = indexByKey[`glove_pad_${PADS[p]}/${INTERFACES[i]}`];\n      if (src !== undefined && values[src] !== undefined) {\n        out[p * INTERFACES.length + i] = values[src];\n      }\n    }\n  }\n  lastValues = out;\n  return buildOutput(out);\n}\n",
       "name": "tactile_pad_status"
     },
     "cf2023d4-f69a-4cdf-974d-a8a8e67dc952": {
@@ -436,7 +528,42 @@
   "layout": {
     "direction": "row",
     "first": "Tab!2c6zykf",
-    "second": "3D!5hprbx",
-    "splitPercentage": 52.312312312312315
+    "second": {
+      "direction": "column",
+      "first": {
+        "first": "3D!5hprbx",
+        "second": {
+          "first": "Indicator!3atmjg1",
+          "second": {
+            "first": "Indicator!4f8pqws",
+            "second": {
+              "first": "Indicator!2j4qpyl",
+              "second": {
+                "first": "Indicator!32332qv",
+                "second": {
+                  "first": "Indicator!29jkn1",
+                  "second": "Indicator!10s6ls1",
+                  "direction": "column",
+                  "splitPercentage": 50
+                },
+                "direction": "column",
+                "splitPercentage": 33.333333
+              },
+              "direction": "column",
+              "splitPercentage": 25
+            },
+            "direction": "column",
+            "splitPercentage": 20
+          },
+          "direction": "column",
+          "splitPercentage": 16.666667
+        },
+        "direction": "row",
+        "splitPercentage": 80
+      },
+      "second": "Tab!plots",
+      "splitPercentage": 60
+    },
+    "splitPercentage": 35
   }
 }
