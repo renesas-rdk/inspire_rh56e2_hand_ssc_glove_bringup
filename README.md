@@ -175,16 +175,16 @@ cube is drawn on the corresponding sensor link (`palm_force_sensor`,
 | `hand_w_tactile_glove_ui_ext.json` | **Recommended.** Uses the custom Hand Console + Tactile Pads panels from the extension below. |
 | `hand_w_tactile_glove_ui.json` | Plain UI layout (built-in panels only). |
 | `hand_w_tactile_glove_dbg.json` | Debug layout with raw topic / RawMessages views. |
-| `renesasuxsst.foxglove-inspire-hand-panels-1.0.0.foxe` | Companion Foxglove extension. Source: [`foxglove_inspire_hand_panels/`](../../../../../foxglove_inspire_hand_panels/). |
+| `renesasuxsst.foxglove-dexhand-panels-1.0.0.foxe` | Companion Foxglove extension. Source: [`foxglove_inspire_hand_panels/`](../../../../../foxglove_inspire_hand_panels/). |
 
 ### One-time: install the extension
 
 1. Open Foxglove Studio (Desktop).
 2. *Settings → Extensions → Install from file…*
-3. Pick `config/foxglove/renesasuxsst.foxglove-inspire-hand-panels-1.0.0.foxe`.
+3. Pick `config/foxglove/renesasuxsst.foxglove-dexhand-panels-1.0.0.foxe`.
 4. Restart Foxglove Studio (or reload the panel registry).
 
-The extension registers two panels (*Inspire Hand Console*, *Inspire Tactile Pads*) and two message converters that turn `/dynamic_joint_states` and the tactile broadcaster's `names`/`values` pair into name-keyed topics `/inspire_hand/joints` and `/tactile_glove/pads` (used by the plot panels in the layout).
+The extension registers two panels (*Dexterous Hand Console*, *Dexterous Hand Tactile Pads*) and two message converters that turn `/dynamic_joint_states` and the tactile broadcaster's `names`/`values` pair into name-keyed topics `/inspire_hand/joints` and `/tactile_glove/pads` (used by the plot panels in the layout).
 
 ### Per-session: load the layout
 

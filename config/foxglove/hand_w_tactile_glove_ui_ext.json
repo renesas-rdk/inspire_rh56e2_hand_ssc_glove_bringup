@@ -1,5 +1,16 @@
 {
   "configById": {
+    "foxglove-dexhand-panels.Dexterous Hand Console!3x06t3k": {
+      "positions": [
+        0.4,
+        0.5,
+        0.33,
+        0.25,
+        0,
+        1
+      ],
+      "liveMode": true
+    },
     "Plot!hndpos": {
       "foxglovePanelTitle": "Joint Position",
       "paths": [
@@ -147,27 +158,17 @@
       "xAxisVal": "timestamp",
       "sidebarDimension": 240
     },
-    "foxglove-inspire-hand-panels.Inspire Hand Console!upw7lm": {
-      "positions": [
-        1.6,
-        0.6,
-        0,
-        0,
-        1.4,
-        1.4
-      ],
+    "foxglove-dexhand-panels.Dexterous Hand Force!3hnbtcj": {
       "thresholds": [
-        300,
-        300,
-        300,
-        300,
-        300,
-        300
-      ],
-      "liveMode": true,
-      "gripperPosition": 0.02
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
     },
-    "foxglove-inspire-hand-panels.Inspire Tactile Pads!28o2954": {
+    "foxglove-dexhand-panels.Dexterous Hand Tactile Pads!3fm19jd": {
       "fakePads": [
         false,
         false,
@@ -176,6 +177,10 @@
         false,
         false
       ]
+    },
+    "foxglove-dexhand-panels.Dexterous Hand Gripper!1vszldy": {
+      "gripperPosition": 0.014,
+      "liveMode": true
     },
     "3D!5hprbx": {
       "cameraState": {
@@ -299,6 +304,10 @@
       "activeTabIdx": 0,
       "tabs": [
         {
+          "title": "Hand Joint Control",
+          "layout": "foxglove-dexhand-panels.Dexterous Hand Console!3x06t3k"
+        },
+        {
           "title": "Joint Position",
           "layout": "Plot!hndpos"
         },
@@ -327,16 +336,21 @@
     "direction": "row",
     "first": {
       "direction": "column",
-      "first": "foxglove-inspire-hand-panels.Inspire Hand Console!upw7lm",
-      "second": "foxglove-inspire-hand-panels.Inspire Tactile Pads!28o2954",
-      "splitPercentage": 71.95490952239692
+      "first": "foxglove-dexhand-panels.Dexterous Hand Force!3hnbtcj",
+      "second": {
+        "first": "foxglove-dexhand-panels.Dexterous Hand Tactile Pads!3fm19jd",
+        "second": "foxglove-dexhand-panels.Dexterous Hand Gripper!1vszldy",
+        "direction": "column",
+        "splitPercentage": 68.98908899697645
+      },
+      "splitPercentage": 45.71748721899292
     },
     "second": {
       "direction": "column",
       "first": "3D!5hprbx",
       "second": "Tab!plots",
-      "splitPercentage": 60
+      "splitPercentage": 45.75399211598851
     },
-    "splitPercentage": 43.67396593673966
+    "splitPercentage": 35.80819798917247
   }
 }
