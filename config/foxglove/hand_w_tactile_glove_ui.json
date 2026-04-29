@@ -125,7 +125,7 @@
       "showLegend": true,
       "legendDisplay": "floating",
       "showPlotValuesInLegend": true,
-      "isSynced": true,
+      "isSynced": false,
       "xAxisVal": "timestamp",
       "sidebarDimension": 240
     },
@@ -174,7 +174,7 @@
       "showLegend": true,
       "legendDisplay": "floating",
       "showPlotValuesInLegend": true,
-      "isSynced": true,
+      "isSynced": false,
       "xAxisVal": "timestamp",
       "sidebarDimension": 240
     },
@@ -223,7 +223,7 @@
       "showLegend": true,
       "legendDisplay": "floating",
       "showPlotValuesInLegend": true,
-      "isSynced": true,
+      "isSynced": false,
       "xAxisVal": "timestamp",
       "sidebarDimension": 240
     },
