@@ -16,7 +16,7 @@
   <xacro:arg name="hand_prefix" default=""/>
 
   <!-- Glove arguments -->
-  <xacro:arg name="glove_serial_port" default="/dev/ttyUSB1"/>
+  <xacro:arg name="glove_serial_port" default="/dev/ttyACM0"/>
   <xacro:arg name="glove_init_sequence_file" default=""/>
   <xacro:arg name="glove_amp_upper_limit" default="10000"/>
   <xacro:arg name="glove_pad_pinky_amp_ref" default="0"/>

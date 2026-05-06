@@ -29,7 +29,7 @@ ROS 2 package providing a combined bringup for the **Inspire RH56E2 dexterous ha
 ## Prerequisites
 - ROS 2 (Jazzy or newer) with `ros2_control` and `ros2_controllers`
 - All packages listed in *Related Packages* built and sourced
-- For real hardware: serial access to both the hand (default `/dev/ttyUSB0`) and the glove (default `/dev/ttyUSB1`)
+- For real hardware: serial access to both the hand (default `/dev/ttyUSB0`) and the glove (default `/dev/ttyACM0`)
 
 ## Launch
 
@@ -45,7 +45,7 @@ ros2 launch inspire_rh56e2_hand_ssc_glove_bringup \
   inspire_rh56e2_hand_ssc_glove.launch.py \
   use_mock_hardware:=false \
   hand_serial_port:=/dev/ttyUSB0 \
-  glove_serial_port:=/dev/ttyUSB1
+  glove_serial_port:=/dev/ttyACM0
 ```
 
 ### Mixed: real hand + mock glove
@@ -63,7 +63,7 @@ ros2 launch inspire_rh56e2_hand_ssc_glove_bringup \
   inspire_rh56e2_hand_ssc_glove.launch.py \
   hand_use_mock_hardware:=true \
   glove_use_mock_hardware:=false \
-  glove_serial_port:=/dev/ttyUSB1
+  glove_serial_port:=/dev/ttyACM0
 ```
 
 ### Right hand
@@ -86,7 +86,7 @@ Then connect Foxglove Studio to `ws://<host>:8765`. Pass
 | `hand_speed` | `1000` | Hand motor speed (0–1000) |
 | `hand_baudrate` | `115200` | Hand serial baud rate |
 | `hand_serial_port` | `/dev/ttyUSB0` | Hand serial port |
-| `glove_serial_port` | `/dev/ttyUSB1` | Glove RIC box serial port |
+| `glove_serial_port` | `/dev/ttyACM0` | Glove RIC box serial port |
 | `amp_refs_file` | *(empty → `config/amp_refs.default.yaml` shipped with this package)* | YAML with `amp_upper_limit` and `pad_<name>_amp_ref` entries |
 | `init_sequence_file` | *(empty → `ssc_tactile_glove_ros2_control/config/ric_box_settings.log`)* | RIC box init log |
 | `gripper_mapping` | `rh56e2_gripper_joint_mapping_3finger.yaml` | Gripper-to-joint mapping (resolved from `dexhand_utils/config/`) |

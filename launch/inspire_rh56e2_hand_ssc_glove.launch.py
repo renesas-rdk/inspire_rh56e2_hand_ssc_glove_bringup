@@ -32,7 +32,7 @@ Usage:
        inspire_rh56e2_hand_ssc_glove.launch.py
        use_mock_hardware:=false
        hand_serial_port:=/dev/ttyUSB0
-       glove_serial_port:=/dev/ttyUSB1
+       glove_serial_port:=/dev/ttyACM0
 
   # Real hand + mock glove
   ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
@@ -46,7 +46,7 @@ Usage:
        inspire_rh56e2_hand_ssc_glove.launch.py
        hand_use_mock_hardware:=true
        glove_use_mock_hardware:=false
-       glove_serial_port:=/dev/ttyUSB1
+       glove_serial_port:=/dev/ttyACM0
 """
 
 import ast
@@ -361,7 +361,7 @@ def generate_launch_description() -> LaunchDescription:
         ),
         DeclareLaunchArgument(
             'glove_serial_port',
-            default_value='/dev/ttyUSB1',
+            default_value='/dev/ttyACM0',
             description='Serial port for the SSC tactile glove board.',
         ),
         DeclareLaunchArgument(
