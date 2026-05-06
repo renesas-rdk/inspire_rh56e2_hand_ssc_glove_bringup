@@ -49,6 +49,7 @@ Usage:
        glove_serial_port:=/dev/ttyUSB1
 """
 
+import ast
 import os
 from typing import List
 
@@ -58,12 +59,12 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
-    IncludeLaunchDescription,
     OpaqueFunction,
 )
-from launch.launch_description_sources import FrontendLaunchDescriptionSource
+from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 PAD_NAMES = ['pinky', 'ring', 'middle', 'index', 'thumb', 'palm', 'aux']
@@ -75,6 +76,20 @@ def _load_amp_refs(path: str) -> dict:
     with open(path, 'r') as f:
         data = yaml.safe_load(f) or {}
     return data if isinstance(data, dict) else {}
+
+
+def _parse_string_list(value: str) -> List[str]:
+    if not value:
+        return []
+    try:
+        parsed = ast.literal_eval(value)
+    except (SyntaxError, ValueError):
+        return [value]
+    if isinstance(parsed, str):
+        return [parsed]
+    if isinstance(parsed, (list, tuple)) and all(isinstance(item, str) for item in parsed):
+        return list(parsed)
+    raise ValueError('Expected a string or list of strings.')
 
 
 def launch_setup(context, *args, **kwargs) -> List:
@@ -89,6 +104,11 @@ def launch_setup(context, *args, **kwargs) -> List:
     amp_refs_file = LaunchConfiguration('amp_refs_file').perform(context)
     init_sequence_file = LaunchConfiguration('init_sequence_file').perform(context)
     gripper_mapping = LaunchConfiguration('gripper_mapping').perform(context)
+    run_foxglove_bridge_on_target = LaunchConfiguration('run_foxglove_bridge_on_target')
+    foxglove_bridge_port = LaunchConfiguration('foxglove_bridge_port')
+    foxglove_best_effort_qos_topic_whitelist = _parse_string_list(
+        LaunchConfiguration('foxglove_best_effort_qos_topic_whitelist').perform(context)
+    )
 
     # Resolve per-component mock flags. Empty string falls back to the shared
     # `use_mock_hardware` value, so legacy invocations keep working unchanged.
@@ -158,12 +178,6 @@ def launch_setup(context, *args, **kwargs) -> List:
     force_threshold_controller_yaml = os.path.join(
         pkg_share, 'config', 'controller',
         'inspire_rh56e2_hand_force_threshold_controller.yaml'
-    )
-
-    foxglove_bridge_launch = os.path.join(
-        get_package_share_directory('foxglove_bridge'),
-        'launch',
-        'foxglove_bridge_launch.xml',
     )
 
     nodes = [
@@ -278,8 +292,20 @@ def launch_setup(context, *args, **kwargs) -> List:
                 }
             ],
         ),
-        IncludeLaunchDescription(
-            FrontendLaunchDescriptionSource(foxglove_bridge_launch)
+        Node(
+            package='foxglove_bridge',
+            executable='foxglove_bridge',
+            name='foxglove_bridge',
+            output='screen',
+            condition=IfCondition(run_foxglove_bridge_on_target),
+            parameters=[
+                {
+                    'port': ParameterValue(foxglove_bridge_port, value_type=int),
+                    'best_effort_qos_topic_whitelist': foxglove_best_effort_qos_topic_whitelist,
+                    'min_qos_depth': 1,
+                    'max_qos_depth': 1,
+                }
+            ],
         ),
     ])
 
@@ -357,6 +383,22 @@ def generate_launch_description() -> LaunchDescription:
                         'Options: rh56e2_gripper_joint_mapping_2finger.yaml, '
                         'rh56e2_gripper_joint_mapping_3finger.yaml, '
                         'rh56e2_gripper_joint_mapping_5finger.yaml.',
+        ),
+        DeclareLaunchArgument(
+            'run_foxglove_bridge_on_target',
+            default_value='true',
+            description='Start foxglove_bridge on this target. Set false when running the '
+                        'bridge externally.',
+        ),
+        DeclareLaunchArgument(
+            'foxglove_bridge_port',
+            default_value='8765',
+            description='WebSocket port used when run_foxglove_bridge_on_target is true.',
+        ),
+        DeclareLaunchArgument(
+            'foxglove_best_effort_qos_topic_whitelist',
+            default_value='[".*image_raw.*"]',
+            description='Python/JSON list of regexes for Foxglove BEST_EFFORT topic subscriptions.',
         ),
         OpaqueFunction(function=launch_setup),
     ])

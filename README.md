@@ -9,7 +9,7 @@ ROS 2 package providing a combined bringup for the **Inspire RH56E2 dexterous ha
 - `state_interfaces_broadcaster` for all glove pad sensor interfaces
 - `position` and `force_threshold` controllers for the hand
 - `hand_gripper_action_adapter` exposing a `control_msgs` gripper action / topic
-- `foxglove_bridge` (single instance, port 8765) for visualization
+- `foxglove_bridge` direct node (single instance, port 8765 by default) for visualization
 - Mock-hardware mode for both devices, no physical devices required
 - Fake tactile glove broadcaster (auto-enabled in mock mode) for driving the
   per-pad contact visualization in Foxglove without real sensor hardware
@@ -72,7 +72,8 @@ ros2 launch inspire_rh56e2_hand_ssc_glove_bringup \
   inspire_rh56e2_hand_ssc_glove.launch.py hand_side:=right
 ```
 
-Then connect Foxglove Studio to `ws://<host>:8765`.
+Then connect Foxglove Studio to `ws://<host>:8765`. Pass
+`run_foxglove_bridge_on_target:=false` when an external PC runs the bridge.
 
 ## Launch Arguments
 
@@ -89,6 +90,9 @@ Then connect Foxglove Studio to `ws://<host>:8765`.
 | `amp_refs_file` | *(empty → `config/amp_refs.default.yaml` shipped with this package)* | YAML with `amp_upper_limit` and `pad_<name>_amp_ref` entries |
 | `init_sequence_file` | *(empty → `ssc_tactile_glove_ros2_control/config/ric_box_settings.log`)* | RIC box init log |
 | `gripper_mapping` | `rh56e2_gripper_joint_mapping_3finger.yaml` | Gripper-to-joint mapping (resolved from `dexhand_utils/config/`) |
+| `run_foxglove_bridge_on_target` | `true` | Start `foxglove_bridge` on this target; set `false` when running the bridge externally |
+| `foxglove_bridge_port` | `8765` | WebSocket port used by the target bridge |
+| `foxglove_best_effort_qos_topic_whitelist` | `[".*image_raw.*"]` | Regex list for Foxglove BEST_EFFORT subscriptions |
 
 ## Controllers
 
