@@ -122,15 +122,15 @@ def launch_setup(context, *args, **kwargs) -> List:
     pkg_share = get_package_share_directory('inspire_rh56e2_hand_ssc_glove_bringup')
     glove_ros2_control_share = get_package_share_directory('ssc_tactile_glove_ros2_control')
 
-    # Resolve glove default amp-refs and init-sequence paths so the launch is
-    # self-contained when no overrides are passed.
-    if not amp_refs_file:
-        amp_refs_file = os.path.join(pkg_share, 'config', 'amp_refs.default.yaml')
+    # Resolve glove default calibration and init-sequence paths so the launch
+    # is self-contained when no overrides are passed.
+    if not glove_calibration_file:
+        glove_calibration_file = os.path.join(pkg_share, 'config', 'amp_refs.default.yaml')
     if not init_sequence_file:
         init_sequence_file = os.path.join(
             glove_ros2_control_share, 'config', 'ric_box_settings.log'
         )
-    amp_refs = _load_amp_refs(amp_refs_file)
+    amp_refs = _load_amp_refs(glove_calibration_file)
 
     # Pick the URDF for the requested hand side.
     if hand_side == 'left':
@@ -365,7 +365,7 @@ def generate_launch_description() -> LaunchDescription:
             description='Serial port for the SSC tactile glove board.',
         ),
         DeclareLaunchArgument(
-            'amp_refs_file',
+            'glove_calibration_file',
             default_value='',
             description='YAML file with amp_upper_limit and pad_<name>_amp_ref entries '
                         'for the SSC glove (defaults to the shipped amp_refs.default.yaml).',

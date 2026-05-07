@@ -87,7 +87,7 @@ Then connect Foxglove Studio to `ws://<host>:8765`. Pass
 | `hand_baudrate` | `115200` | Hand serial baud rate |
 | `hand_serial_port` | `/dev/ttyUSB0` | Hand serial port |
 | `glove_serial_port` | `/dev/ttyACM0` | Glove RIC box serial port |
-| `amp_refs_file` | *(empty → `config/amp_refs.default.yaml` shipped with this package)* | YAML with `amp_upper_limit` and `pad_<name>_amp_ref` entries |
+| `glove_calibration_file` | *(empty → shipped glove calibration file, `config/amp_refs.default.yaml`)* | YAML with `amp_upper_limit` and `pad_<name>_amp_ref` entries |
 | `init_sequence_file` | *(empty → `ssc_tactile_glove_ros2_control/config/ric_box_settings.log`)* | RIC box init log |
 | `gripper_mapping` | `rh56e2_gripper_joint_mapping_3finger.yaml` | Gripper-to-joint mapping (resolved from `dexhand_utils/config/`) |
 | `run_foxglove_bridge_on_target` | `true` | Start `foxglove_bridge` on this target; set `false` when running the bridge externally |
