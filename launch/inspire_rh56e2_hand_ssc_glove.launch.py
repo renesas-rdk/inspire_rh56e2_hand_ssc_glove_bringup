@@ -101,7 +101,7 @@ def launch_setup(context, *args, **kwargs) -> List:
     hand_baudrate = LaunchConfiguration('hand_baudrate').perform(context)
     hand_serial_port = LaunchConfiguration('hand_serial_port').perform(context)
     glove_serial_port = LaunchConfiguration('glove_serial_port').perform(context)
-    amp_refs_file = LaunchConfiguration('amp_refs_file').perform(context)
+    glove_calibration_file = LaunchConfiguration('glove_calibration_file').perform(context)
     init_sequence_file = LaunchConfiguration('init_sequence_file').perform(context)
     gripper_mapping = LaunchConfiguration('gripper_mapping').perform(context)
     run_foxglove_bridge_on_target = LaunchConfiguration('run_foxglove_bridge_on_target')
