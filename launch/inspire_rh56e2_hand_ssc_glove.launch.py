@@ -385,7 +385,7 @@ def generate_launch_description() -> LaunchDescription:
         ),
         DeclareLaunchArgument(
             'glove_spi_speed_hz',
-            default_value='1000000',
+            default_value='7500000',
             description='Maximum SPI clock frequency in Hz (glove_transport=spi).',
         ),
         DeclareLaunchArgument(
