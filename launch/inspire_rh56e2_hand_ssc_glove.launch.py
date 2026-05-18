@@ -32,7 +32,8 @@ Usage:
        inspire_rh56e2_hand_ssc_glove.launch.py
        use_mock_hardware:=false
        hand_serial_port:=/dev/ttyUSB0
-       glove_serial_port:=/dev/ttyACM0
+       glove_transport:=spi
+       glove_spi_device:=/dev/spidev1.0
 
   # Real hand + mock glove
   ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
@@ -46,7 +47,8 @@ Usage:
        inspire_rh56e2_hand_ssc_glove.launch.py
        hand_use_mock_hardware:=true
        glove_use_mock_hardware:=false
-       glove_serial_port:=/dev/ttyACM0
+       glove_transport:=spi
+       glove_spi_device:=/dev/spidev1.0
 """
 
 import ast
@@ -98,6 +100,9 @@ def launch_setup(context, *args, **kwargs) -> List:
     glove_use_mock_hardware = LaunchConfiguration('glove_use_mock_hardware').perform(context)
     hand_side = LaunchConfiguration('hand_side').perform(context)
     hand_speed = LaunchConfiguration('hand_speed').perform(context)
+    hand_default_force_threshold_g = LaunchConfiguration(
+        'hand_default_force_threshold_g'
+    ).perform(context)
     hand_baudrate = LaunchConfiguration('hand_baudrate').perform(context)
     hand_serial_port = LaunchConfiguration('hand_serial_port').perform(context)
     glove_transport = LaunchConfiguration('glove_transport').perform(context)
@@ -152,6 +157,7 @@ def launch_setup(context, *args, **kwargs) -> List:
         'hand_serial_port': hand_serial_port,
         'hand_baudrate': hand_baudrate,
         'hand_speed': hand_speed,
+        'hand_default_force_threshold_g': hand_default_force_threshold_g,
         'glove_transport': glove_transport,
         'glove_serial_port': glove_serial_port,
         'glove_init_sequence_file': init_sequence_file,
@@ -358,6 +364,11 @@ def generate_launch_description() -> LaunchDescription:
             description='Hand motor speed (0-1000).',
         ),
         DeclareLaunchArgument(
+            'hand_default_force_threshold_g',
+            default_value='1000',
+            description='Initial per-joint force threshold in grams for the Inspire RH56E2 hand.',
+        ),
+        DeclareLaunchArgument(
             'hand_baudrate',
             default_value='115200',
             description='Baud rate for the Inspire RH56E2 hand serial link.',
@@ -369,7 +380,7 @@ def generate_launch_description() -> LaunchDescription:
         ),
         DeclareLaunchArgument(
             'glove_transport',
-            default_value='serial',
+            default_value='spi',
             description='Glove backend: "serial" goes through the EVB MCU over USB-CDC; '
                         '"spi" talks directly to the Tenaci IC over Linux spidev.',
         ),

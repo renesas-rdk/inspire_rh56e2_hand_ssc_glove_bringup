@@ -13,6 +13,7 @@
   <xacro:arg name="hand_serial_port" default="/dev/ttyUSB0"/>
   <xacro:arg name="hand_baudrate" default="115200"/>
   <xacro:arg name="hand_speed" default="1000"/>
+  <xacro:arg name="hand_default_force_threshold_g" default="1000"/>
   <xacro:arg name="hand_prefix" default=""/>
 
   <!-- Glove arguments -->
@@ -55,6 +56,7 @@
     serial_port="$(arg hand_serial_port)"
     baudrate="$(arg hand_baudrate)"
     hand_speed="$(arg hand_speed)"
+    default_force_threshold_g="$(arg hand_default_force_threshold_g)"
     use_mock_hardware="$(arg hand_use_mock_hardware)"
     prefix="$(arg hand_prefix)"
   />
