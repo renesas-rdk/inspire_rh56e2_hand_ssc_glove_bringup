@@ -68,7 +68,7 @@ COMMAND_PADS: List[str] = ['thumb', 'index', 'middle', 'ring', 'pinky', 'palm']
 ALL_PADS: List[str] = COMMAND_PADS + ['aux']
 INTERFACES: List[str] = ['contact', 'amplitude', 'i', 'q']
 
-PUBLISH_RATE_HZ: float = 50.0
+PUBLISH_RATE_HZ: float = 10.0
 NAMES_REPUBLISH_RATE_HZ: float = 1.0
 
 
