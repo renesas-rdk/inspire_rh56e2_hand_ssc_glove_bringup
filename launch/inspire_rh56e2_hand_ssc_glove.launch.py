@@ -317,6 +317,7 @@ def launch_setup(context, *args, **kwargs) -> List:
             parameters=[
                 {
                     'port': ParameterValue(foxglove_bridge_port, value_type=int),
+                    'capabilities': ['clientPublish', 'connectionGraph', 'assets'],
                     'best_effort_qos_topic_whitelist': foxglove_best_effort_qos_topic_whitelist,
                     'min_qos_depth': 1,
                     'max_qos_depth': 1,
