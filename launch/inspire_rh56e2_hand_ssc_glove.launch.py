@@ -32,7 +32,8 @@ Usage:
        inspire_rh56e2_hand_ssc_glove.launch.py
        use_mock_hardware:=false
        hand_serial_port:=/dev/ttyUSB0
-       glove_serial_port:=/dev/ttyACM0
+       glove_transport:=spi
+       glove_spi_device:=/dev/spidev1.0
 
   # Real hand + mock glove
   ros2 launch inspire_rh56e2_hand_ssc_glove_bringup
@@ -46,7 +47,8 @@ Usage:
        inspire_rh56e2_hand_ssc_glove.launch.py
        hand_use_mock_hardware:=true
        glove_use_mock_hardware:=false
-       glove_serial_port:=/dev/ttyACM0
+       glove_transport:=spi
+       glove_spi_device:=/dev/spidev1.0
 """
 
 import ast
@@ -100,7 +102,11 @@ def launch_setup(context, *args, **kwargs) -> List:
     hand_speed = LaunchConfiguration('hand_speed').perform(context)
     hand_baudrate = LaunchConfiguration('hand_baudrate').perform(context)
     hand_serial_port = LaunchConfiguration('hand_serial_port').perform(context)
+    glove_transport = LaunchConfiguration('glove_transport').perform(context)
     glove_serial_port = LaunchConfiguration('glove_serial_port').perform(context)
+    glove_spi_device = LaunchConfiguration('glove_spi_device').perform(context)
+    glove_spi_speed_hz = LaunchConfiguration('glove_spi_speed_hz').perform(context)
+    glove_spi_mode = LaunchConfiguration('glove_spi_mode').perform(context)
     glove_calibration_file = LaunchConfiguration('glove_calibration_file').perform(context)
     init_sequence_file = LaunchConfiguration('init_sequence_file').perform(context)
     gripper_mapping = LaunchConfiguration('gripper_mapping').perform(context)
@@ -148,8 +154,12 @@ def launch_setup(context, *args, **kwargs) -> List:
         'hand_serial_port': hand_serial_port,
         'hand_baudrate': hand_baudrate,
         'hand_speed': hand_speed,
+        'glove_transport': glove_transport,
         'glove_serial_port': glove_serial_port,
         'glove_init_sequence_file': init_sequence_file,
+        'glove_spi_device': glove_spi_device,
+        'glove_spi_speed_hz': glove_spi_speed_hz,
+        'glove_spi_mode': glove_spi_mode,
         'glove_amp_upper_limit': str(amp_refs.get('amp_upper_limit', 10000.0)),
     }
     for pad in PAD_NAMES:
@@ -291,6 +301,12 @@ def launch_setup(context, *args, **kwargs) -> List:
                     'execution_duration': 2.0,
                 }
             ],
+            remappings=[
+                (
+                    'gripper_mapping_request',
+                    '/inspire_rh56e2_hand_gripper/mapping_request',
+                ),
+            ],
         ),
         Node(
             package='foxglove_bridge',
@@ -360,9 +376,30 @@ def generate_launch_description() -> LaunchDescription:
             description='Serial port for the Inspire RH56E2 hand.',
         ),
         DeclareLaunchArgument(
+            'glove_transport',
+            default_value='spi',
+            description='Glove backend: "serial" goes through the EVB MCU over USB-CDC; '
+                        '"spi" talks directly to the Tenaci IC over Linux spidev.',
+        ),
+        DeclareLaunchArgument(
             'glove_serial_port',
             default_value='/dev/ttyACM0',
-            description='Serial port for the SSC tactile glove board.',
+            description='Serial port for the SSC tactile glove board (glove_transport=serial).',
+        ),
+        DeclareLaunchArgument(
+            'glove_spi_device',
+            default_value='/dev/spidev1.0',
+            description='Linux spidev character device for the Tenaci IC (glove_transport=spi).',
+        ),
+        DeclareLaunchArgument(
+            'glove_spi_speed_hz',
+            default_value='7500000',
+            description='Maximum SPI clock frequency in Hz (glove_transport=spi).',
+        ),
+        DeclareLaunchArgument(
+            'glove_spi_mode',
+            default_value='0',
+            description='SPI mode 0..3 (CPOL/CPHA combinations, glove_transport=spi).',
         ),
         DeclareLaunchArgument(
             'glove_calibration_file',

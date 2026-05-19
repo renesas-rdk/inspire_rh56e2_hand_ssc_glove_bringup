@@ -16,8 +16,12 @@
   <xacro:arg name="hand_prefix" default=""/>
 
   <!-- Glove arguments -->
+  <xacro:arg name="glove_transport" default="serial"/>
   <xacro:arg name="glove_serial_port" default="/dev/ttyACM0"/>
   <xacro:arg name="glove_init_sequence_file" default=""/>
+  <xacro:arg name="glove_spi_device" default="/dev/spidev1.0"/>
+  <xacro:arg name="glove_spi_speed_hz" default="7500000"/>
+  <xacro:arg name="glove_spi_mode" default="0"/>
   <xacro:arg name="glove_amp_upper_limit" default="10000"/>
   <xacro:arg name="glove_pad_pinky_amp_ref" default="0"/>
   <xacro:arg name="glove_pad_ring_amp_ref" default="0"/>
@@ -58,8 +62,12 @@
   <!-- Glove ros2_control block -->
   <xacro:ssc_tactile_glove_ros2_control
     name="ssc_tactile_glove"
+    transport="$(arg glove_transport)"
     serial_port="$(arg glove_serial_port)"
     init_sequence_file="$(arg glove_init_sequence_file)"
+    spi_device="$(arg glove_spi_device)"
+    spi_speed_hz="$(arg glove_spi_speed_hz)"
+    spi_mode="$(arg glove_spi_mode)"
     amp_upper_limit="$(arg glove_amp_upper_limit)"
     pad_pinky_amp_ref="$(arg glove_pad_pinky_amp_ref)"
     pad_ring_amp_ref="$(arg glove_pad_ring_amp_ref)"
