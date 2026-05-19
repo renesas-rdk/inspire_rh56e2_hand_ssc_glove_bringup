@@ -301,6 +301,12 @@ def launch_setup(context, *args, **kwargs) -> List:
                     'execution_duration': 2.0,
                 }
             ],
+            remappings=[
+                (
+                    'gripper_mapping_request',
+                    '/inspire_rh56e2_hand_gripper/mapping_request',
+                ),
+            ],
         ),
         Node(
             package='foxglove_bridge',
