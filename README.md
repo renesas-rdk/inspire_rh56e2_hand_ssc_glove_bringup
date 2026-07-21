@@ -89,7 +89,7 @@ Then connect Foxglove Studio to `ws://<host>:8765`. Pass
 | `glove_serial_port` | `/dev/ttyACM0` | Glove RIC box serial port |
 | `glove_calibration_file` | *(empty → shipped glove calibration file, `config/amp_refs.default.yaml`)* | YAML with `amp_upper_limit` and `pad_<name>_amp_ref` entries |
 | `init_sequence_file` | *(empty → `ssc_tactile_glove_ros2_control/config/ric_box_settings.log`)* | RIC box init log |
-| `gripper_mapping` | `rh56e2_gripper_joint_mapping_3finger.yaml` | Gripper-to-joint mapping (resolved from `dexhand_utils/config/`) |
+| `gripper_mapping` | `rh56e2_gripper_joint_mapping.yaml` | Multi-profile gripper-to-joint mapping (resolved from `dexhand_utils/config/`); switch profile at runtime via `set_grasp_profile` |
 | `run_foxglove_bridge_on_target` | `true` | Start `foxglove_bridge` on this target; set `false` when running the bridge externally |
 | `foxglove_bridge_port` | `8765` | WebSocket port used by the target bridge |
 | `foxglove_best_effort_qos_topic_whitelist` | `[".*image_raw.*"]` | Regex list for Foxglove BEST_EFFORT subscriptions |

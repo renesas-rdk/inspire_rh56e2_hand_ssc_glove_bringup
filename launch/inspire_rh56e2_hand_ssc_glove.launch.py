@@ -301,12 +301,6 @@ def launch_setup(context, *args, **kwargs) -> List:
                     'execution_duration': 2.0,
                 }
             ],
-            remappings=[
-                (
-                    'gripper_mapping_request',
-                    '/inspire_rh56e2_hand_gripper/mapping_request',
-                ),
-            ],
         ),
         Node(
             package='foxglove_bridge',
@@ -416,11 +410,11 @@ def generate_launch_description() -> LaunchDescription:
         ),
         DeclareLaunchArgument(
             'gripper_mapping',
-            default_value='rh56e2_gripper_joint_mapping_3finger.yaml',
-            description='Gripper-to-joint mapping YAML (resolved from dexhand_utils/config). '
-                        'Options: rh56e2_gripper_joint_mapping_2finger.yaml, '
-                        'rh56e2_gripper_joint_mapping_3finger.yaml, '
-                        'rh56e2_gripper_joint_mapping_5finger.yaml.',
+            default_value='rh56e2_gripper_joint_mapping.yaml',
+            description='Multi-profile gripper-to-joint mapping YAML (resolved from '
+                        'dexhand_utils/config). Select the active profile (full_hand, '
+                        'three_fingers, pinch) at runtime by publishing its name on the '
+                        'set_grasp_profile topic.',
         ),
         DeclareLaunchArgument(
             'run_foxglove_bridge_on_target',
