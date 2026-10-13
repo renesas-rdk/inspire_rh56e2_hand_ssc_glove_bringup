@@ -58,6 +58,7 @@ from rclpy.qos import (
 
 from control_msgs.msg import Float64Values, Keys
 from std_msgs.msg import Float64MultiArray
+from rclpy.executors import ExternalShutdownException
 
 
 # Order is meaningful: it matches the publish-panel data-array order documented
@@ -159,11 +160,11 @@ def main() -> None:
     node = FakeTactileGloveBroadcaster()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':
